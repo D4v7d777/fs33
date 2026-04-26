@@ -1,0 +1,147 @@
+    <!-- ── VIEW 3: NOTEBOOK 2 (Interferencia) ── -->
+    <div id="view-nb2" class="view-panel notebook-view">
+      <div class="notebook-header">
+        <button class="btn btn-back" onclick="appState.goHome()"><i class="fas fa-arrow-left"></i> Volver al Inicio</button>
+        <h2>Cuaderno 2: Interferencia de Ondas</h2>
+        <div class="book-actions"><button class="btn btn-icon" onclick="BookCtrl.fullscreen('nb2')" title="Pantalla completa"><i class="fas fa-expand"></i></button></div>
+      </div>
+      <div class="book-scene" id="scene-nb2">
+        <div class="spiral-spine" id="spine-nb2"></div>
+        <div class="book" id="book-nb2">
+          <div class="page" style="z-index:9">
+            <div class="page-front" style="background: linear-gradient(135deg, #0f172a 0%, #001a33 50%, #002244 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+                <div style="font-size: 5rem; color: #ab80ff; margin-bottom: 20px; text-shadow: 0 0 30px rgba(171,128,255,0.5);"><i class="fas fa-water"></i></div>
+                <h1 style="color: #fff; font-size: 2.5rem; text-transform: uppercase;">Interferencia</h1>
+                <p style="color: #ab80ff; letter-spacing: 2px;">FÍSICA III — MÓDULO 2</p>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">1</div>
+              <h3><i class="fas fa-layer-group" style="color:var(--neon-blue)"></i> Fenómeno de Interferencia</h3>
+              <p>Ocurre cuando dos o más movimientos ondulatorios coinciden en el espacio y el tiempo. Consideremos dos fuentes puntuales $F_1$ y $F_2$ oscilando en fase con la misma frecuencia $\omega$ y longitud de onda $\lambda$:</p>
+              <div class="math-block">\[ \psi_1(r,t) = A_1 \sin(\omega t - k r_1) \]</div>
+              <div class="math-block">\[ \psi_2(r,t) = A_2 \sin(\omega t - k r_2) \]</div>
+              <p>La onda resultante en un punto $P$ es $\psi_R = \psi_1 + \psi_2$.</p>
+            </div>
+          </div>
+          <div class="page" style="z-index:8">
+            <div class="page-front tex-content">
+              <div class="page-number">2</div>
+              <h3><i class="fas fa-project-diagram" style="color:#39ff14"></i> Amplitud Resultante</h3>
+              <p>La amplitud en cualquier punto del espacio depende del desfase $\delta = k(r_1 - r_2)$:</p>
+              <div class="math-block boxed-eq" style="font-size:0.9rem">\[ A_R = \sqrt{A_1^2 + A_2^2 + 2 A_1 A_2 \cos[k(r_1 - r_2)]} \]</div>
+              <div class="nb-divider">Constructiva y Destructiva</div>
+              <ul>
+                <li><strong>Constructiva (Refuerzo):</strong> $\delta = 2n\pi \implies |r_1 - r_2| = n\lambda$</li>
+                <li><strong>Destructiva (Atenuación):</strong> $\delta = (2n+1)\pi \implies |r_1 - r_2| = (n + \frac{1}{2})\lambda$</li>
+              </ul>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">3</div>
+              <h3><i class="fas fa-shapes" style="color:#ff6b9d"></i> Superficies Nodales y Ventrales</h3>
+              <p>Los lugares geométricos donde la fase es constante forman hiperboloides de revolución:</p>
+              <ul>
+                <li><strong>Superficies ventrales:</strong> Amplitud máxima.</li>
+                <li><strong>Superficies nodales:</strong> Amplitud mínima.</li>
+              </ul>
+              <div class="nb-img-frame">
+                <img src="imagenes/interference_geometric.png" alt="Superficies hiperbólicas">
+                <div class="nb-img-caption">Patrones hiperbólicos desde fuentes F1 y F2</div>
+              </div>
+            </div>
+          </div>
+          <div class="page" style="z-index:7">
+            <div class="page-front tex-content">
+              <div class="page-number">4</div>
+              <h3><i class="fas fa-biohazard" style="color:#00f3ff"></i> Películas Delgadas y Biología</h3>
+              <p>Condición constructiva para espesor $t$ e índice $n$:</p>
+              <div class="math-block boxed-eq">\[ 2nt = \left(m + \tfrac{1}{2}\right)\lambda \]</div>
+              <p>En la naturaleza, las alas de mariposa brillan mediante interferencia estructural (bioluminiscencia simulada en capas).</p>
+              <div class="nb-img-frame">
+                <img src="imagenes/interf_biolumin.png" alt="Interferencia biológica">
+              </div>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">5</div>
+              <div style="text-align:center; margin-top:50%;">
+                <h3 style="color:#ffab40">Fin del Módulo 2</h3>
+                <p>Usa la barra inferior para cerrar el cuaderno.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="book-toolbar">
+          <button class="tb-btn" onclick="BookCtrl.goToStart('nb2')" title="Portada"><i class="fas fa-home"></i></button>
+          <button class="tb-btn" onclick="BookCtrl.prev('nb2')" title="Anterior"><i class="fas fa-chevron-left"></i></button>
+          <span class="page-indicator" id="page-ind-nb2">Pág 1-2 / 6</span>
+          <button class="tb-btn" onclick="BookCtrl.next('nb2')" title="Siguiente"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── VIEW 4: NOTEBOOK 3 (Ondas Estacionarias) ── -->
+    <div id="view-nb3" class="view-panel notebook-view">
+      <div class="notebook-header">
+        <button class="btn btn-back" onclick="appState.goHome()"><i class="fas fa-arrow-left"></i> Volver al Inicio</button>
+        <h2>Cuaderno 3: Ondas Estacionarias</h2>
+        <div class="book-actions"><button class="btn btn-icon" onclick="BookCtrl.fullscreen('nb3')" title="Pantalla completa"><i class="fas fa-expand"></i></button></div>
+      </div>
+      <div class="book-scene" id="scene-nb3">
+        <div class="spiral-spine" id="spine-nb3"></div>
+        <div class="book" id="book-nb3">
+          <div class="page" style="z-index:9">
+            <div class="page-front" style="background: linear-gradient(135deg, #1a0f0f 0%, #33001a 50%, #440022 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+                <div style="font-size: 5rem; color: #ff6b9d; margin-bottom: 20px;"><i class="fas fa-wave-square"></i></div>
+                <h1 style="color: #fff; font-size: 2.5rem; text-transform: uppercase;">Ondas<br>Estacionarias</h1>
+                <p style="color: #ff6b9d; letter-spacing: 2px;">FÍSICA III — MÓDULO 3</p>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">1</div>
+              <h3><i class="fas fa-compress-alt" style="color:var(--neon-green)"></i> Formación</h3>
+              <p>Se producen en un medio limitado (como una cuerda de longitud $L$) por la superposición de dos ondas viajeras de idéntica frecuencia en sentidos opuestos.</p>
+              <div class="math-block boxed-eq">\[ \psi_R(x,t) = 2A \sin(kx) \cos(\omega t) \]</div>
+              <p>Amplitud variable en el espacio: $A(x) = 2A \sin(kx)$.</p>
+            </div>
+          </div>
+          <div class="page" style="z-index:8">
+            <div class="page-front tex-content">
+              <div class="page-number">2</div>
+              <h3><i class="fas fa-map-marker-alt" style="color:#00f3ff"></i> Nodos y Vientres</h3>
+              <p><strong>Nodos:</strong> Amplitud cero. $\sin(kx) = 0 \implies x = \frac{n\lambda}{2}$.<br>
+              <strong>Vientres:</strong> Amplitud máxima. $x = (n+\frac{1}{2})\frac{\lambda}{2}$.</p>
+              <div class="nb-img-frame">
+                <img src="imagenes/string_vibration.png" alt="Cuerda Vibrante">
+                <div class="nb-img-caption">Onda Incidente y Reflejada con formación de Nodos</div>
+              </div>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">3</div>
+              <h3><i class="fas fa-music" style="color:#ffab40"></i> Armónicos Permitidos</h3>
+              <p>Cuerda fija en ambos extremos: requiere $x=0$ y $x=L$ como nodos. Esto obliga a que $L = n\frac{\lambda}{2}$.</p>
+              <div class="math-block boxed-eq">\[ \lambda_n = \frac{2L}{n} \quad (n=1,2,3\dots) \]</div>
+              <div class="nb-img-frame">
+                <img src="imagenes/cuad_estacionarias1.png" alt="Modos de Vibracion">
+                <div class="nb-img-caption">Modos de vibración para $n = 1, 2, 3$</div>
+              </div>
+            </div>
+          </div>
+          <div class="page" style="z-index:7">
+            <div class="page-front tex-content">
+              <div class="page-number">4</div>
+              <h3><i class="fas fa-check-circle" style="color:#39ff14"></i> Conclusión</h3>
+              <p>Las ondas estacionarias demuestran la cuantización geométrica, base de la acústica instrumental y la mecánica cuántica.</p>
+              <p style="text-align:center;margin-top:14px;color:var(--text-muted);font-size:0.8rem">
+                <i class="fas fa-book-open" style="margin-right:4px"></i> <em>— Fin del Cuaderno 3 —</em>
+              </p>
+            </div>
+            <div class="page-back tex-content">
+            </div>
+          </div>
+        </div>
+        <div class="book-toolbar">
+          <button class="tb-btn" onclick="BookCtrl.goToStart('nb3')" title="Portada"><i class="fas fa-home"></i></button>
+          <button class="tb-btn" onclick="BookCtrl.prev('nb3')" title="Anterior"><i class="fas fa-chevron-left"></i></button>
+          <span class="page-indicator" id="page-ind-nb3">Pág 1-2 / 6</span>
+          <button class="tb-btn" onclick="BookCtrl.next('nb3')" title="Siguiente"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>

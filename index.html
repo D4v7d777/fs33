@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="midnight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Física III | Interferencia de Ondas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #060a12;
+      --bg-alt: #0c1422;
+      --panel: rgba(12, 20, 34, 0.72);
+      --panel-strong: rgba(13, 21, 34, 0.94);
+      --panel-soft: rgba(255, 255, 255, 0.04);
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --text: #e9eef8;
+      --muted: #97a4bf;
+      --accent: #2fe3ff;
+      --accent-2: #ff6f4d;
+      --accent-3: #ffd166;
+      --accent-4: #71f7b1;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --sidebar-width: 280px;
+      --band-pad: clamp(28px, 4vw, 52px);
+      --canvas-glow: rgba(47, 227, 255, 0.32);
+      --font-body: "Inter", system-ui, sans-serif;
+      --font-display: "Outfit", "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    :root[data-theme="paper"] {
+      --bg: #f1ede4;
+      --bg-alt: #e4dccd;
+      --panel: rgba(255, 251, 242, 0.88);
+      --panel-strong: rgba(255, 251, 242, 0.96);
+      --panel-soft: rgba(60, 46, 22, 0.05);
+      --line: rgba(47, 38, 21, 0.12);
+      --line-strong: rgba(47, 38, 21, 0.2);
+      --text: #18212d;
+      --muted: #5f6a79;
+      --accent: #007ea7;
+      --accent-2: #d95d39;
+      --accent-3: #c59b08;
+      --accent-4: #158f63;
+      --shadow: 0 24px 50px rgba(57, 49, 34, 0.14);
+      --canvas-glow: rgba(0, 126, 167, 0.2);
+    }
+
+    :root[data-theme="ocean"] {
+      --bg: #05111d;
+      --bg-alt: #0a2033;
+      --panel: rgba(8, 31, 51, 0.75);
+      --panel-strong: rgba(8, 31, 51, 0.94);
+      --panel-soft: rgba(255, 255, 255, 0.05);
+      --line: rgba(115, 198, 255, 0.14);
+      --line-strong: rgba(115, 198, 255, 0.28);
+      --text: #e7f6ff;
+      --muted: #98b9cf;
+      --accent: #38bdf8;
+      --accent-2: #ff875f;
+      --accent-3: #fde047;
+      --accent-4: #4ade80;
+      --shadow: 0 24px 60px rgba(1, 11, 20, 0.4);
+      --canvas-glow: rgba(56, 189, 248, 0.26);
+    }
+
+    :root[data-theme="signal"] {
+      --bg: #080809;
+      --bg-alt: #111217;
+      --panel: rgba(17, 18, 23, 0.82);
+      --panel-strong: rgba(17, 18, 23, 0.96);
+      --panel-soft: rgba(255, 255, 255, 0.05);
+      --line: rgba(255, 88, 140, 0.14);
+      --line-strong: rgba(255, 88, 140, 0.28);
+      --text: #f6f1f5;
+      --muted: #bca9b6;
+      --accent: #ff4f9d;
+      --accent-2: #23d5ab;
+      --accent-3: #ffd166;
+      --accent-4: #7dd3fc;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      --canvas-glow: rgba(255, 79, 157, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at top left, rgba(47, 227, 255, 0.08), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(255, 111, 77, 0.08), transparent 30%),
+        linear-gradient(180deg, var(--bg-alt), var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at center, rgba(47, 227, 255, 0.12), transparent 30%),
+        linear-gradient(180deg, #050a12, #03070d 70%);
+      overflow: hidden;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .splash-screen.hidden {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    #splashCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .splash-content {
+      position: relative;
+      z-index: 2;
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    .splash-panel {
+      width: min(920px, 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 34px;
+      padding: clamp(24px, 4vw, 42px);
+      background: rgba(8, 15, 26, 0.55);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.36);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.74);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .splash-title {
+      margin-top: 18px;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      background: linear-gradient(135deg, #f8fbff 0%, var(--accent) 35%, var(--accent-2) 75%, var(--accent-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .splash-copy {
+      width: min(620px, 100%);
+      margin: 18px auto 0;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .splash-topics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 28px auto 32px;
+    }
+
+    .splash-topics span {
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 0.88rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn,
+    .nav-btn,
+    .theme-dot,
+    .lab-card button,
+    .gallery-card button,
+    .tab-btn {
+      border: 0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07111b;
+      box-shadow: 0 18px 50px rgba(47, 227, 255, 0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn:hover,
+    .nav-btn:hover,
+    .tab-btn:hover,
+    .lab-card:hover,
+    .gallery-card:hover,
+    .resource-card:hover,
+    .formula-card:hover,
+    .route-step:hover,
+    .atlas-figure:hover {
+      transform: translateY(-3px);
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-width);
+      padding: 24px 18px;
+      background: rgba(5, 10, 18, 0.84);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .brand {
+      padding: 10px 10px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    .brand h1 {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 0.96;
+    }
+
+    .brand p {
+      margin-top: 12px;
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .nav-group,
+    .theme-group,
+    .shortcut-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.24s ease;
+      text-align: left;
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--line);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      padding: 0 10px;
+    }
+
+    .theme-palette {
+      display: flex;
+      gap: 10px;
+      padding: 0 10px;
+    }
+
+    .theme-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-dot.active {
+      transform: scale(1.12);
+      border-color: var(--text);
+    }
+
+    .dot-midnight { background: linear-gradient(135deg, #08111f, #1a3558); }
+    .dot-paper { background: linear-gradient(135deg, #f9f2e3, #cbbca4); }
+    .dot-ocean { background: linear-gradient(135deg, #082132, #38bdf8); }
+    .dot-signal { background: linear-gradient(135deg, #111217, #ff4f9d); }
+
+    .shortcut-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .shortcut-link small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .page-shell {
+      margin-left: var(--sidebar-width);
+      width: calc(100% - var(--sidebar-width));
+    }
+
+    .band {
+      padding: var(--band-pad);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+    }
+
+    .section-head p {
+      max-width: 560px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .hero-band {
+      padding-top: clamp(32px, 5vw, 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-copy h2 {
+      margin-top: 18px;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.6rem);
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-copy p {
+      max-width: 680px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .metric {
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      min-height: 132px;
+    }
+
+    .metric strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .metric span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .hero-visual {
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-stage,
+    .resource-card,
+    .route-step,
+    .formula-card,
+    .notebook-shell,
+    .lab-shell,
+    .lab-card,
+    .gallery-card,
+    .atlas-figure,
+    .application-strip {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-stage {
+      position: relative;
+      overflow: hidden;
+      min-height: 460px;
+      border-radius: 30px;
+      padding: 20px;
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)),
+        linear-gradient(145deg, rgba(47, 227, 255, 0.08), rgba(255, 111, 77, 0.05)),
+        var(--panel-strong);
+    }
+
+    .hero-stage::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .hero-image {
+      height: 100%;
+      min-height: 320px;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05) contrast(1.03);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: auto 20px 20px 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      width: fit-content;
+      background: rgba(7, 15, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .hero-note {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-note strong {
+      display: block;
+      color: var(--accent-3);
+      margin-bottom: 6px;
+    }
+
+    .route-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .route-step {
+      border-radius: 26px;
+      padding: 24px;
+      min-height: 250px;
+    }
+
+    .route-step strong {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+
+    .route-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .route-step p,
+    .route-step li,
+    .application-strip p,
+    .gallery-card p,
+    .lab-card p,
+    .resource-card p,
+    .notebook-copy p,
+    .notebook-copy li,
+    .formula-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .route-step ul,
+    .notebook-copy ul {
+      list-style: none;
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .route-step li::before,
+    .notebook-copy li::before {
+      content: "•";
+      color: var(--accent);
+      margin-right: 10px;
+    }
+
+    .notebook-shell {
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 20%),
+        var(--panel-strong);
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 18px 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: background 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.24s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--line);
+    }
+
+    .tab-panels {
+      padding: 18px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+      gap: 20px;
+    }
+
+    .notebook-copy,
+    .notebook-side {
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+
+    .note-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .notebook-copy h3,
+    .notebook-side h3,
+    .lab-head h3,
+    .resource-card h3,
+    .gallery-card h3,
+    .application-strip h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .formula-box,
+    .lab-output,
+    .notebook-stat {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+    }
+
+    .formula-box + .formula-box,
+    .notebook-stat + .formula-box,
+    .lab-output + .lab-output {
+      margin-top: 12px;
+    }
+
+    .notebook-side img,
+    .resource-cover,
+    .gallery-card img,
+    .atlas-figure img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .notebook-side img {
+      aspect-ratio: 4 / 3.2;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .notebook-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .notebook-stat strong {
+      display: block;
+      color: var(--accent-3);
+      margin-bottom: 6px;
+    }
+
+    .lab-shell {
+      border-radius: 30px;
+      padding: 18px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 18%),
+        var(--panel-strong);
+    }
+
+    .lab-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .lab-display,
+    .lab-controls {
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 18px;
+    }
+
+    .lab-display {
+      display: grid;
+      gap: 14px;
+    }
+
+    .lab-head p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    #interferenceCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at center, rgba(47, 227, 255, 0.1), transparent 40%),
+        linear-gradient(180deg, #07121d, #041019 68%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      aspect-ratio: 16 / 9;
+    }
+
+    .control-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .control {
+      display: grid;
+      gap: 8px;
+    }
+
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .control label span:last-child {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .control input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .lab-output small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .lab-output strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+    }
+
+    .lab-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .lab-collections {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .lab-rail {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lab-card {
+      border-radius: 24px;
+      padding: 20px;
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .lab-card header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .lab-card i {
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
+    .lab-card span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .lab-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+    }
+
+    .lab-card .btn-secondary {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 16px;
+    }
+
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .atlas-figure {
+      border-radius: 26px;
+      overflow: hidden;
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+
+    .atlas-figure img {
+      aspect-ratio: 1 / 1.1;
+    }
+
+    .atlas-copy {
+      padding: 16px;
+    }
+
+    .atlas-copy h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .atlas-copy p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.92rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-card {
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.1fr);
+      min-height: 280px;
+    }
+
+    .gallery-card img {
+      height: 100%;
+      border-radius: 0;
+    }
+
+    .gallery-copy {
+      padding: 24px;
+      display: grid;
+      align-content: center;
+      gap: 12px;
+    }
+
+    .gallery-copy small,
+    .resource-card small {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .application-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .application-strip {
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr) minmax(260px, 0.75fr);
+      gap: 18px;
+      padding: 22px;
+      border-radius: 26px;
+      align-items: start;
+    }
+
+    .application-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      font-size: 1.45rem;
+      color: var(--accent);
+    }
+
+    .application-strip h3 {
+      margin-bottom: 10px;
+    }
+
+    .application-meta {
+      display: grid;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      border-radius: 16px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      gap: 18px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .formula-card,
+    .resource-card {
+      border-radius: 26px;
+      padding: 22px;
+    }
+
+    .formula-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .resource-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .resource-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .resource-card .btn-row {
+      justify-content: start;
+    }
+
+    .resource-cover {
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+    }
+
+    .resource-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .qr-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 18px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+    }
+
+    .footer {
+      padding: 28px var(--band-pad) 54px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .modal,
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(3, 6, 11, 0.78);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal.open,
+    .lightbox.open {
+      display: flex;
+    }
+
+    .modal-dialog,
+    .lightbox-dialog {
+      width: min(1240px, 100%);
+      background: var(--panel-strong);
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .modal-header,
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .modal-header h3,
+    .lightbox-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .modal-frame {
+      width: 100%;
+      height: min(78vh, 860px);
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .lightbox-dialog {
+      width: min(1000px, 100%);
+    }
+
+    .lightbox-body {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .lightbox-body img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .lightbox-body p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    @media (max-width: 1320px) {
+      .hero-band,
+      .resources-grid,
+      .lab-main,
+      .tab-panel.active {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .lab-rail,
+      .atlas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1080px) {
+      :root {
+        --sidebar-width: 0px;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        position: sticky;
+        inset: 0 0 auto 0;
+        width: 100%;
+        padding: 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        gap: 14px;
+      }
+
+      .brand {
+        padding: 6px 4px 12px;
+      }
+
+      .page-shell {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .nav-group {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        overflow-x: auto;
+      }
+
+      .nav-btn {
+        justify-content: center;
+      }
+
+      .nav-btn span {
+        display: none;
+      }
+
+      .shortcut-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .route-grid,
+      .gallery-grid,
+      .application-grid,
+      .formula-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .application-strip,
+      .gallery-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero-metrics,
+      .lab-rail,
+      .atlas-grid,
+      .shortcut-group,
+      .hero-mini,
+      .output-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .splash-topics,
+      .tab-bar,
+      .nav-group {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .splash-topics::-webkit-scrollbar,
+      .tab-bar::-webkit-scrollbar,
+      .nav-group::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hero-copy h2 {
+        font-size: clamp(2.7rem, 16vw, 4.5rem);
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .band {
+        padding-inline: 18px;
+      }
+
+      .sidebar {
+        padding-inline: 10px;
+      }
+
+      .resource-foot {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="splashScreen" class="splash-screen">
+    <canvas id="splashCanvas"></canvas>
+    <div class="splash-content">
+      <div class="splash-panel">
+        <div class="eyebrow"><i class="fas fa-file-pdf"></i> Basado en interferencias de ondas-combinado.pdf</div>
+        <h1 class="splash-title">Interferencia<br>de Ondas</h1>
+        <p class="splash-copy">
+          Superposición, coherencia, doble rendija, películas delgadas, interferencia acústica y batimientos
+          reunidos en una sola página, reutilizando el material completo de <strong>Fisica3_cuaderno333</strong>.
+        </p>
+        <div class="splash-topics">
+          <span>Fuentes coherentes</span>
+          <span>Constructiva y destructiva</span>
+          <span>Young</span>
+          <span>Michelson</span>
+          <span>Películas delgadas</span>
+          <span>Anillos de Newton</span>
+          <span>Sonido</span>
+          <span>Batimientos</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="dismissSplashBtn"><i class="fas fa-play"></i> Explorar página</button>
+          <a class="btn btn-secondary" href="Fisica3_cuaderno333/interferencias de ondas-combinado.pdf" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-book-open"></i> Abrir PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-kicker">Física III · Cuaderno 333</div>
+        <h1>Interferencia<br>de Ondas</h1>
+        <p>
+          Réplica mejorada del index principal, enfocada en el contenido del PDF combinado y conectada con
+          las animaciones e imágenes de la carpeta de trabajo.
+        </p>
+      </div>
+
+      <div class="nav-group" role="navigation" aria-label="Secciones">
+        <button class="nav-btn active" data-target="inicio"><i class="fas fa-house"></i><span>Inicio</span></button>
+        <button class="nav-btn" data-target="ruta"><i class="fas fa-route"></i><span>Ruta</span></button>
+        <button class="nav-btn" data-target="cuaderno"><i class="fas fa-book-open"></i><span>Cuaderno</span></button>
+        <button class="nav-btn" data-target="laboratorio"><i class="fas fa-flask"></i><span>Laboratorios</span></button>
+        <button class="nav-btn" data-target="galeria"><i class="fas fa-images"></i><span>Atlas visual</span></button>
+        <button class="nav-btn" data-target="recursos"><i class="fas fa-layer-group"></i><span>Recursos</span></button>
+      </div>
+
+      <div class="theme-group">
+        <div class="section-label">Temas</div>
+        <div class="theme-palette">
+          <button class="theme-dot dot-midnight active" data-theme="midnight" title="Midnight"></button>
+          <button class="theme-dot dot-paper" data-theme="paper" title="Paper"></button>
+          <button class="theme-dot dot-ocean" data-theme="ocean" title="Ocean"></button>
+          <button class="theme-dot dot-signal" data-theme="signal" title="Signal"></button>
+        </div>
+      </div>
+
+      <div class="shortcut-group">
+        <a class="shortcut-link" href="Fisica3_cuaderno333/interferencias de ondas-combinado.pdf" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-pdf" style="color: var(--accent-2); font-size: 1.25rem;"></i>
+          <div>
+            <strong>PDF base</strong>
+            <small>21 páginas de referencia</small>
+          </div>
+        </a>
+        <a class="shortcut-link" href="chat.html">
+          <i class="fas fa-comments" style="color: var(--accent-3); font-size: 1.25rem;"></i>
+          <div>
+            <strong>Chat IA</strong>
+            <small>Newton, Hertz, Einstein y Curie</small>
+          </div>
+        </a>
+        <a class="shortcut-link" href="https://youtu.be/PfL1mqi-uro" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-circle-play" style="color: var(--accent); font-size: 1.25rem;"></i>
+          <div>
+            <strong>Video guía</strong>
+            <small>Interferencia de ondas</small>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <main class="page-shell">
+      <section id="inicio" class="band hero-band">
+        <div class="hero-copy">
+          <div class="eyebrow"><i class="fas fa-wave-square"></i> Tema central del cuaderno combinado</div>
+          <h2>Una sola página para leer, simular y comparar patrones de interferencia.</h2>
+          <p>
+            El contenido se reorganizó para que la teoría y la visualización queden en el mismo flujo: primero la
+            superposición y la fase, luego la doble rendija y la coherencia, y finalmente las aplicaciones ópticas y
+            acústicas. Todo el material visual y las animaciones salen de <strong>Fisica3_cuaderno333</strong>, con un
+            laboratorio nuevo de franjas integrado directamente en esta página.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cuaderno"><i class="fas fa-book"></i> Ir al cuaderno</a>
+            <a class="btn btn-secondary" href="#laboratorio"><i class="fas fa-sliders"></i> Probar simulador</a>
+            <button class="btn btn-secondary" data-open-lab="Fisica3_cuaderno333/animaciones/young-rendija.html" data-title="Experimento de Young">
+              <i class="fas fa-grip-lines-vertical"></i> Abrir Young
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>21</strong>
+              <span>Páginas del PDF base usadas como referencia temática y visual.</span>
+            </div>
+            <div class="metric">
+              <strong>8</strong>
+              <span>Animaciones HTML reutilizadas del cuaderno 333 y enlazadas desde esta versión.</span>
+            </div>
+            <div class="metric">
+              <strong>1</strong>
+              <span>Laboratorio nuevo de franjas construido dentro del index principal.</span>
+            </div>
+            <div class="metric">
+              <strong>6</strong>
+              <span>Bloques de estudio: superposición, Young, coherencia, óptica, sonido y resumen.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-stage">
+            <div class="hero-image">
+              <img src="Fisica3_cuaderno333/imagenes/wave_watercolor.png" alt="Visualización artística de ondas">
+              <div class="hero-overlay">
+                <div class="hero-chip"><i class="fas fa-plus-minus" style="color: var(--accent);"></i> La fase decide dónde hay máximos y mínimos.</div>
+                <div class="hero-chip"><i class="fas fa-ruler-combined" style="color: var(--accent-3);"></i> En Young, la interfranja depende de \( \lambda L / d \).</div>
+                <div class="hero-chip"><i class="fas fa-headphones" style="color: var(--accent-2);"></i> El mismo principio explica ANC y batimientos.</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-mini">
+            <div class="hero-note">
+              <strong>PDF base</strong>
+              Michelson, películas delgadas, Newton y sonido están integrados en el cuaderno y en las bandas de aplicación.
+            </div>
+            <div class="hero-note">
+              <strong>Material reutilizado</strong>
+              Se usan las imágenes young_doble_rendija.png, interf_biolumin.png, sound_waves_3d.png y el resto del atlas visual del folder.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ruta" class="band">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><i class="fas fa-compass-drafting"></i> Ruta de estudio</div>
+            <h2>La progresión conceptual que sigue el cuaderno.</h2>
+          </div>
+          <p>
+            El contenido del PDF se condensó en una secuencia clara: primero se define qué significa sumar ondas,
+            luego cómo se manifiesta esa suma sobre una pantalla o en un detector, y por último cómo se explota el
+            fenómeno en medición, color estructural y acústica.
+          </p>
+        </div>
+
+        <div class="route-grid">
+          <article class="route-step">
+            <strong>01</strong>
+            <h3>Superposición y fase</h3>
+            <p>
+              La base de toda la unidad es la suma algebraica de desplazamientos. Si las fuentes conservan frecuencia
+              y fase relativa, el patrón permanece estable y se puede medir.
+            </p>
+            <ul>
+              <li>\( y(x,t) = y_1(x,t) + y_2(x,t) \)</li>
+              <li>\( A_R = 2A\cos(\phi/2) \)</li>
+              <li>Fuentes coherentes: misma frecuencia y diferencia de fase constante.</li>
+            </ul>
+          </article>
+
+          <article class="route-step">
+            <strong>02</strong>
+            <h3>Interferencia espacial</h3>
+            <p>
+              En la doble rendija, la diferencia de camino se traduce en franjas brillantes y oscuras. La separación
+              entre ellas se vuelve una regla de diseño para el experimento.
+            </p>
+            <ul>
+              <li>\( y_m = m \lambda L / d \)</li>
+              <li>\( y_{min} = (m + 1/2)\lambda L / d \)</li>
+              <li>\( \Delta y = \lambda L / d \)</li>
+            </ul>
+          </article>
+
+          <article class="route-step">
+            <strong>03</strong>
+            <h3>Aplicación física</h3>
+            <p>
+              El mismo mecanismo gobierna interferómetros, películas delgadas, anillos de Newton y cancelación sonora.
+              Cambia el medio; la lógica de fase sigue siendo la misma.
+            </p>
+            <ul>
+              <li>\( L_c = \lambda^2 / \Delta\lambda \)</li>
+              <li>\( N = 2\Delta d / \lambda \)</li>
+              <li>\( f_{bat} = |f_1 - f_2| \)</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="cuaderno" class="band">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><i class="fas fa-book-open-reader"></i> Cuaderno interactivo</div>
+            <h2>Seis pestañas para recorrer el contenido del PDF sin salir de la página.</h2>
+          </div>
+          <p>
+            La navegación se simplificó para que cada bloque tenga teoría, fórmula dominante y una visual asociada. La
+            idea es que puedas saltar entre temas sin depender de un visor de páginas ni perder continuidad.
+          </p>
+        </div>
+
+        <div class="notebook-shell">
+          <div class="tab-bar" role="tablist" aria-label="Pestañas del cuaderno">
+            <button class="tab-btn active" data-tab="tab-1"><i class="fas fa-layer-group"></i> Superposición</button>
+            <button class="tab-btn" data-tab="tab-2"><i class="fas fa-circle-nodes"></i> Máximos y mínimos</button>
+            <button class="tab-btn" data-tab="tab-3"><i class="fas fa-grip-lines-vertical"></i> Young</button>
+            <button class="tab-btn" data-tab="tab-4"><i class="fas fa-satellite-dish"></i> Coherencia</button>
+            <button class="tab-btn" data-tab="tab-5"><i class="fas fa-fill-drip"></i> Películas delgadas</button>
+            <button class="tab-btn" data-tab="tab-6"><i class="fas fa-headphones"></i> Sonido y batimientos</button>
+          </div>
+
+          <div class="tab-panels">
+            <article id="tab-1" class="tab-panel active">
+              <div class="notebook-copy">
+                <div class="note-tag"><i class="fas fa-bookmark"></i> Entrada 1 · Principio de superposición</div>
+                <h3>La interferencia empieza con una suma.</h3>
+                <p>
+                  Cuando dos ondas se cruzan, el desplazamiento resultante es la suma algebraica de los desplazamientos
+                  individuales. Si tomas dos ondas armónicas con la misma amplitud y una fase relativa \(\phi\),
+                  aparece una envolvente que controla la amplitud final.
+                </p>
+                <div class="formula-box">\[ y_1 = A\sin(kx - \omega t), \quad y_2 = A\sin(kx - \omega t + \phi) \]</div>
+                <div class="formula-box">\[ y_R = y_1 + y_2 = \left[2A\cos\left(\frac{\phi}{2}\right)\right] \sin\left(kx - \omega t + \frac{\phi}{2}\right) \]</div>
+                <ul>
+                  <li>La fase relativa decide si las ondas se refuerzan o se cancelan.</li>
+                  <li>La coherencia exige misma frecuencia y diferencia de fase constante.</li>
+                  <li>El fenómeno vale igual para luz, agua, cuerdas y sonido.</li>
+                </ul>
+              </div>
+              <div class="notebook-side">
+                <img src="Fisica3_cuaderno333/imagenes/interference_geometric.png" alt="Patrón geométrico de interferencia">
+                <div class="notebook-grid">
+                  <div class="notebook-stat">
+                    <strong>Clave visual</strong>
+                    Cuando \(\phi = 0\), la amplitud sube a \(2A\). Cuando \(\phi = \pi\), se anula.
+                  </div>
+                  <div class="formula-box">\[ A_R = 2A\cos\left(\frac{\phi}{2}\right) \]</div>
+                </div>
+              </div>
+            </article>
+
+            <article id="tab-2" class="tab-panel">
+              <div class="notebook-copy">
+                <div class="note-tag"><i class="fas fa-bookmark"></i> Entrada 2 · Interferencia constructiva y destructiva</div>
+                <h3>La diferencia de camino se convierte en brillo o silencio.</h3>
+                <p>
+                  Dos ondas en fase producen máximos; dos ondas desfasadas media longitud de onda producen mínimos. El
+                  PDF usa estas dos condiciones como eje para pasar de la teoría general a los ejemplos concretos.
+                </p>
+                <div class="formula-box">\[ \phi = 2n\pi \Longleftrightarrow \Delta x = n\lambda \]</div>
+                <div class="formula-box">\[ \phi = (2n + 1)\pi \Longleftrightarrow \Delta x = \left(n + \frac{1}{2}\right)\lambda \]</div>
+                <div class="formula-box">\[ I = I_{max}\cos^2\left(\frac{\phi}{2}\right) \]</div>
+                <ul>
+                  <li>La energía no desaparece; se redistribuye hacia máximos vecinos.</li>
+                  <li>ANC usa el caso destructivo con una onda emitida en contrafase.</li>
+                  <li>En ondas mecánicas se percibe como refuerzo o cancelación local.</li>
+                </ul>
+              </div>
+              <div class="notebook-side">
+                <img src="Fisica3_cuaderno333/imagenes/interferencia de ondas.png" alt="Interferencia de ondas">
+                <div class="notebook-grid">
+                  <div class="notebook-stat">
+                    <strong>Aplicación directa</strong>
+                    En auriculares con cancelación activa, la electrónica busca una fase relativa cercana a \(\pi\).
+                  </div>
+                  <div class="notebook-stat">
+                    <strong>Lectura rápida</strong>
+                    Máximo: \(\Delta x = n\lambda\). Mínimo: \(\Delta x = (n + 1/2)\lambda\).
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article id="tab-3" class="tab-panel">
+              <div class="notebook-copy">
+                <div class="note-tag"><i class="fas fa-bookmark"></i> Entrada 3 · Experimento de Young</div>
+                <h3>La doble rendija convierte fase en franjas.</h3>
+                <p>
+                  Thomas Young mostró la naturaleza ondulatoria de la luz al usar dos rendijas separadas una distancia
+                  \(d\), con una pantalla a distancia \(L\). Para ángulos pequeños, la posición de los máximos y
+                  mínimos depende linealmente de \(\lambda\), \(L\) y \(d\).
+                </p>
+                <div class="formula-box">\[ y_m = m\frac{\lambda L}{d} \]</div>
+                <div class="formula-box">\[ y_{min} = \left(m + \frac{1}{2}\right)\frac{\lambda L}{d} \]</div>
+                <div class="formula-box">\[ \Delta y = \frac{\lambda L}{d}, \quad I(y)=I_0\cos^2\left(\frac{\pi d y}{\lambda L}\right) \]</div>
+                <ul>
+                  <li>A mayor separación entre rendijas, menor interfranja.</li>
+                  <li>A mayor longitud de onda, franjas más separadas.</li>
+                  <li>La pantalla transforma una diferencia de fase en una diferencia de intensidad observable.</li>
+                </ul>
+              </div>
+              <div class="notebook-side">
+                <img src="Fisica3_cuaderno333/imagenes/young_doble_rendija.png" alt="Doble rendija de Young">
+                <div class="notebook-grid">
+                  <div class="notebook-stat">
+                    <strong>Qué mirar</strong>
+                    La banda central brillante aparece en \(m = 0\); las laterales se distribuyen simétricamente.
+                  </div>
+                  <button class="btn btn-secondary" data-open-lab="Fisica3_cuaderno333/animaciones/young-rendija.html" data-title="Experimento de Young">
+                    <i class="fas fa-up-right-from-square"></i> Abrir simulación de Young
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article id="tab-4" class="tab-panel">
+              <div class="notebook-copy">
+                <div class="note-tag"><i class="fas fa-bookmark"></i> Entrada 4 · Coherencia e interferometría</div>
+                <h3>Sin coherencia no hay patrón estable.</h3>
+                <p>
+                  El cuaderno separa coherencia temporal y espacial. La primera depende del ancho espectral; la
+                  segunda, del tamaño angular de la fuente. Ese paso es el que permite entender por qué un láser sirve
+                  tan bien para interferometría.
+                </p>
+                <div class="formula-box">\[ L_c = \frac{\lambda^2}{\Delta \lambda} \]</div>
+                <div class="formula-box">\[ N = \frac{2\Delta d}{\lambda} \]</div>
+                <ul>
+                  <li>En Michelson, un divisor de haz envía dos trayectorias perpendiculares y luego las recombina.</li>
+                  <li>Un cambio pequeño de camino óptico desplaza franjas completas.</li>
+                  <li>La coherencia alta se traduce en franjas nítidas y persistentes.</li>
+                </ul>
+              </div>
+              <div class="notebook-side">
+                <img src="Fisica3_cuaderno333/imagenes/cuad_interferencia1.png" alt="Franjas de coherencia">
+                <div class="notebook-grid">
+                  <div class="notebook-stat">
+                    <strong>Michelson</strong>
+                    Cada franja desplazada equivale a una variación de camino óptico del orden de media longitud de onda.
+                  </div>
+                  <div class="notebook-stat">
+                    <strong>Lectura histórica</strong>
+                    Michelson-Morley volvió central a la interferometría en física moderna.
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article id="tab-5" class="tab-panel">
+              <div class="notebook-copy">
+                <div class="note-tag"><i class="fas fa-bookmark"></i> Entrada 5 · Películas delgadas y Newton</div>
+                <h3>Color estructural: cuando el espesor reemplaza al pigmento.</h3>
+                <p>
+                  Las burbujas de jabón y las capas finas reflejan la luz en dos superficies cercanas. El desfase por
+                  reflexión y el recorrido dentro de la película determinan qué longitudes de onda salen reforzadas.
+                </p>
+                <div class="formula-box">\[ 2nt = \left(m + \frac{1}{2}\right)\lambda \]</div>
+                <div class="formula-box">\[ t_{min} = \frac{\lambda}{4n} \]</div>
+                <div class="formula-box">\[ r_m = \sqrt{m\lambda R} \]</div>
+                <ul>
+                  <li>La condición \(\lambda/4n\) aparece también en recubrimientos antirreflectantes.</li>
+                  <li>Los anillos de Newton revelan la geometría de la interfaz entre lente y placa.</li>
+                  <li>Muchas coloraciones biológicas dependen de interferencia estructural, no de pigmentos.</li>
+                </ul>
+              </div>
+              <div class="notebook-side">
+                <img src="Fisica3_cuaderno333/imagenes/interf_biolumin.png" alt="Interferencia en películas delgadas">
+                <div class="notebook-grid">
+                  <div class="notebook-stat">
+                    <strong>Diseño óptico</strong>
+                    Ajustar el espesor de una capa cambia qué color se refuerza o cuál se cancela.
+                  </div>
+                  <div class="notebook-stat">
+                    <strong>Anillos de Newton</strong>
+                    La posición radial de un anillo oscuro depende de la raíz cuadrada de \(m\lambda R\).
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article id="tab-6" class="tab-panel">
+              <div class="notebook-copy">
+                <div class="note-tag"><i class="fas fa-bookmark"></i> Entrada 6 · Interferencia sonora y batimientos</div>
+                <h3>La misma fase se oye como refuerzo, silencio o pulsación.</h3>
+                <p>
+                  Dos bocinas coherentes producen máximos cuando la diferencia de camino es un múltiplo entero de
+                  \(\lambda\), y mínimos cuando es un múltiplo impar de \(\lambda/2\). Si las frecuencias no son
+                  iguales pero sí cercanas, la amplitud late con una frecuencia nueva.
+                </p>
+                <div class="formula-box">\[ \Delta r = n\lambda \quad \text{(máximo)} \]</div>
+                <div class="formula-box">\[ \Delta r = \left(n + \frac{1}{2}\right)\lambda \quad \text{(mínimo)} \]</div>
+                <div class="formula-box">\[ f_{bat} = |f_1 - f_2| \]</div>
+                <ul>
+                  <li>Ejemplo del cuaderno: para \(f = 170\,\text{Hz}\) y \(v = 340\,\text{m/s}\), \(\lambda = 2\,\text{m}\).</li>
+                  <li>Si la diferencia de camino es \(1\,\text{m} = \lambda/2\), aparece cancelación.</li>
+                  <li>En afinación musical, las pulsaciones desaparecen al igualar frecuencias.</li>
+                </ul>
+              </div>
+              <div class="notebook-side">
+                <img src="Fisica3_cuaderno333/imagenes/sound_waves_3d.png" alt="Ondas sonoras 3D">
+                <div class="notebook-grid">
+                  <div class="notebook-stat">
+                    <strong>Batimientos</strong>
+                    Si dos cuerdas vibran a 440 Hz y 442 Hz, se oyen 2 pulsaciones por segundo.
+                  </div>
+                  <div class="notebook-stat">
+                    <strong>Puente con el resto</strong>
+                    Aquí la intensidad cambia en el oído igual que cambia sobre la pantalla en Young.
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="laboratorio" class="band">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><i class="fas fa-flask"></i> Laboratorio y simulaciones</div>
+            <h2>Un simulador nuevo de franjas más las animaciones del cuaderno 333.</h2>
+          </div>
+          <p>
+            El bloque central de esta versión es un laboratorio de interferencia de doble rendija construido en canvas.
+            Debajo quedan las ocho animaciones HTML del folder: cuatro directamente ligadas a interferencia y cuatro
+            complementarias para resonancia, nodos y condiciones de frontera.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-main">
+            <div class="lab-display">
+              <div class="lab-head">
+                <h3>Laboratorio de franjas de Young</h3>
+                <p>
+                  Ajusta longitud de onda, separación entre rendijas, distancia a la pantalla y fase inicial. El
+                  patrón en la pantalla se recalcula en tiempo real y el punto de prueba muestra diferencia de camino,
+                  intensidad relativa e interfranja.
+                </p>
+              </div>
+              <canvas id="interferenceCanvas" width="1200" height="675"></canvas>
+              <div class="lab-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:#2fe3ff"></span>Fuentes</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#f8fbff"></span>Punto de prueba</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#ff6f4d"></span>Franja brillante</span>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-grid">
+                <div class="control">
+                  <label for="lambdaRange"><span>Longitud de onda</span><span id="lambdaValue">560 nm</span></label>
+                  <input id="lambdaRange" type="range" min="420" max="700" value="560">
+                </div>
+                <div class="control">
+                  <label for="slitRange"><span>Separación entre rendijas</span><span id="slitValue">0.35 mm</span></label>
+                  <input id="slitRange" type="range" min="20" max="80" value="35">
+                </div>
+                <div class="control">
+                  <label for="distanceRange"><span>Distancia a la pantalla</span><span id="distanceValue">1.60 m</span></label>
+                  <input id="distanceRange" type="range" min="80" max="300" value="160">
+                </div>
+                <div class="control">
+                  <label for="phaseRange"><span>Fase inicial</span><span id="phaseValue">0°</span></label>
+                  <input id="phaseRange" type="range" min="0" max="180" value="0">
+                </div>
+                <div class="control">
+                  <label for="probeRange"><span>Punto de prueba en pantalla</span><span id="probeValue">0.0 mm</span></label>
+                  <input id="probeRange" type="range" min="-18" max="18" step="0.1" value="0">
+                </div>
+              </div>
+
+              <div class="output-grid">
+                <div class="lab-output">
+                  <small>Interfranja</small>
+                  <strong id="fringeValue">2.56 mm</strong>
+                </div>
+                <div class="lab-output">
+                  <small>Diferencia de camino</small>
+                  <strong id="deltaValue">0.000 µm</strong>
+                </div>
+                <div class="lab-output">
+                  <small>Intensidad relativa</small>
+                  <strong id="intensityValue">100%</strong>
+                </div>
+                <div class="lab-output">
+                  <small>Condición local</small>
+                  <strong id="conditionValue">Máximo central</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-collections">
+            <div>
+              <div class="section-head" style="margin-bottom: 14px;">
+                <div>
+                  <div class="eyebrow"><i class="fas fa-wave-square"></i> Animaciones principales</div>
+                </div>
+                <p>Las cuatro que conviene abrir primero para ver superposición, patrón 2D, rendijas y cambio de fase.</p>
+              </div>
+              <div class="lab-rail">
+                <article class="lab-card">
+                  <header><i class="fas fa-braille"></i><span>2D</span></header>
+                  <h3>Tanque de ondas</h3>
+                  <p>Dos fuentes puntuales generando máximos y nodos sobre un campo bidimensional.</p>
+                  <button class="btn btn-secondary" data-open-lab="Fisica3_cuaderno333/animaciones/tanque-ondas.html" data-title="Tanque de Ondas 2D"><i class="fas fa-up-right-from-square"></i> Abrir</button>
+                </article>
+                <article class="lab-card">
+                  <header><i class="fas fa-grip-lines-vertical"></i><span>Óptica</span></header>
+                  <h3>Experimento de Young</h3>
+                  <p>Doble rendija con control de separación y longitud de onda.</p>
+                  <button class="btn btn-secondary" data-open-lab="Fisica3_cuaderno333/animaciones/young-rendija.html" data-title="Experimento de Young"><i class="fas fa-up-right-from-square"></i> Abrir</button>
+                </article>
+                <article class="lab-card">
+                  <header><i class="fas fa-wave-square"></i><span>1D</span></header>
+                  <h3>Superposición</h3>
+                  <p>Interferencia constructiva y destructiva en una línea con fase variable.</p>
+                  <button class="btn btn-secondary" data-open-lab="Fisica3_cuaderno333/animaciones/superposicion-1d.html" data-title="Superposición de Ondas 1D"><i class="fas fa-up-right-from-square"></i> Abrir</button>
+                </article>
+                <article class="lab-card">
+                  <header><i class="fas fa-arrow-right-arrow-left"></i><span>Frontera</span></header>
+                  <h3>Reflexión de ondas</h3>
+                  <p>Visualiza inversión de fase y comparación entre extremo libre y fijo.</p>
+                  <button class="btn btn-secondary" data-open-lab="Fisica3_cuaderno333/animaciones/reflexion-ondas.html" data-title="Reflexión de Ondas"><i class="fas fa-up-right-from-square"></i> Abrir</button>
+                </article>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-head" style="margin-bottom: 14px;">
+                <div>
+                  <div class="eyebrow"><i class="fas fa-link"></i> Conexiones del fenómeno</div>
+                </div>
+                <p>Estas animaciones del mismo folder conectan interferencia con resonancia, nodos, armónicos y placas vibrantes.</p>
+              </div>
+              <div class="lab-rail">
+                <article class="lab-card">
+                  <header><i class="fas fa-guitar"></i><span>Cuerdas</span></header>
+                  <h3>Guitarra</h3>
+                  <p>Armónicos y modos normales a partir de la superposición de ondas reflejadas.</p>
+                  <button class="btn btn-secondary" data-open-lab="Fisica3_cuaderno333/animaciones/guitarra.html" data-title="Cuerda de Guitarra"><i class="fas fa-up-right-from-square"></i> Abrir</button>
+                </article>
+                <article class="lab-card">
+                  <header><i class="fas fa-wind"></i><span>Acústica</span></header>
+                  <h3>Tubos sonoros</h3>
+                  <p>Nodos y vientres para tubos abiertos y cerrados; útil para entender batimientos y resonancia.</p>
+                  <button class="btn btn-secondary" data-open-lab="Fisica3_cuaderno333/animaciones/tubos-sonoros.html" data-title="Tubos Sonoros"><i class="fas fa-up-right-from-square"></i> Abrir</button>
+                </article>
+                <article class="lab-card">
+                  <header><i class="fas fa-atom"></i><span>Patrones</span></header>
+                  <h3>Figuras de Chladni</h3>
+                  <p>Interferencia modal sobre una superficie, con nodos dibujando geometrías fijas.</p>
+                  <button class="btn btn-secondary" data-open-lab="Fisica3_cuaderno333/animaciones/figuras-chladni.html" data-title="Figuras de Chladni"><i class="fas fa-up-right-from-square"></i> Abrir</button>
+                </article>
+                <article class="lab-card">
+                  <header><i class="fas fa-chart-line"></i><span>Resonancia</span></header>
+                  <h3>Resonador</h3>
+                  <p>Respuesta de amplitud frente a frecuencia impulsora y pico resonante.</p>
+                  <button class="btn btn-secondary" data-open-lab="Fisica3_cuaderno333/animaciones/resonador.html" data-title="Resonancia y Frecuencia"><i class="fas fa-up-right-from-square"></i> Abrir</button>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="galeria" class="band">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><i class="fas fa-images"></i> Atlas visual</div>
+            <h2>Imágenes del folder organizadas por lectura física.</h2>
+          </div>
+          <p>
+            Aquí la idea no es decorar: cada imagen refuerza una parte del temario. Puedes abrirlas en grande para
+            verlas como apoyo mientras comparas fórmulas, franjas o patrones nodales.
+          </p>
+        </div>
+
+        <div class="atlas-grid">
+          <article class="atlas-figure">
+            <img src="Fisica3_cuaderno333/imagenes/interference_geometric.png" alt="Interferencia geométrica">
+            <div class="atlas-copy">
+              <h3>Geometría de máximos</h3>
+              <p>Útil para leer constructiva y destructiva como relación entre diferencia de camino y fase.</p>
+            </div>
+          </article>
+          <article class="atlas-figure">
+            <img src="Fisica3_cuaderno333/imagenes/young_doble_rendija.png" alt="Doble rendija">
+            <div class="atlas-copy">
+              <h3>Doble rendija</h3>
+              <p>La interfaz visual del experimento de Young se convierte en la columna vertebral de la unidad.</p>
+            </div>
+          </article>
+          <article class="atlas-figure">
+            <img src="Fisica3_cuaderno333/imagenes/cuad_interferencia1.png" alt="Franjas coherentes">
+            <div class="atlas-copy">
+              <h3>Coherencia</h3>
+              <p>Las franjas nítidas dependen de una fase relativa estable y de un ancho espectral controlado.</p>
+            </div>
+          </article>
+          <article class="atlas-figure">
+            <img src="Fisica3_cuaderno333/imagenes/interf_biolumin.png" alt="Películas delgadas">
+            <div class="atlas-copy">
+              <h3>Películas delgadas</h3>
+              <p>Color estructural y espesor óptico como aplicaciones directas de la interferencia.</p>
+            </div>
+          </article>
+          <article class="atlas-figure">
+            <img src="Fisica3_cuaderno333/imagenes/sound_waves_3d.png" alt="Ondas sonoras">
+            <div class="atlas-copy">
+              <h3>Interferencia acústica</h3>
+              <p>La distribución de presión replica la lógica de máximos y mínimos observada en óptica.</p>
+            </div>
+          </article>
+          <article class="atlas-figure">
+            <img src="Fisica3_cuaderno333/imagenes/string_vibration.png" alt="Vibración de cuerda">
+            <div class="atlas-copy">
+              <h3>Modo normal</h3>
+              <p>Conecta el tema principal con nodos, vientres y superposición en cuerdas tensas.</p>
+            </div>
+          </article>
+          <article class="atlas-figure">
+            <img src="Fisica3_cuaderno333/imagenes/waves_vintage.png" alt="Ondas vintage">
+            <div class="atlas-copy">
+              <h3>Lectura histórica</h3>
+              <p>Sirve como transición visual entre la teoría clásica de ondas y la instrumentación moderna.</p>
+            </div>
+          </article>
+          <article class="atlas-figure">
+            <img src="Fisica3_cuaderno333/imagenes/wave_watercolor.png" alt="Ondas acuarela">
+            <div class="atlas-copy">
+              <h3>Vista sintética</h3>
+              <p>Resume el tono visual del sitio y funciona como portada conceptual de toda la unidad.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery-grid" style="margin-top: 22px;">
+          <article class="gallery-card">
+            <img src="Fisica3_cuaderno333/imagenes/interferencia de ondas.png" alt="Interferencia de ondas">
+            <div class="gallery-copy">
+              <small>Panorama</small>
+              <h3>La unidad en una sola escena</h3>
+              <p>
+                Esta imagen funciona como puerta de entrada para el tema completo: dos o más fuentes, un medio y una
+                distribución espacial de máximos y mínimos que depende por completo de la fase.
+              </p>
+              <button class="btn btn-secondary" data-lightbox-src="Fisica3_cuaderno333/imagenes/interferencia de ondas.png" data-lightbox-title="Interferencia de ondas" data-lightbox-copy="Una vista general del fenómeno, útil para introducir la idea de superposición y patrón.">
+                <i class="fas fa-expand"></i> Ver en grande
+              </button>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <img src="Fisica3_cuaderno333/imagenes/ondas estacionarias.png" alt="Ondas estacionarias">
+            <div class="gallery-copy">
+              <small>Complemento</small>
+              <h3>Ondas estacionarias como extensión natural</h3>
+              <p>
+                Aunque el foco de esta página es interferencia, el cuaderno 333 también deja claro que la formación de
+                nodos permanentes surge de superponer dos ondas opuestas con la misma frecuencia.
+              </p>
+              <button class="btn btn-secondary" data-lightbox-src="Fisica3_cuaderno333/imagenes/ondas estacionarias.png" data-lightbox-title="Ondas estacionarias" data-lightbox-copy="La conexión con armónicos y resonancia ayuda a cerrar el recorrido conceptual del folder.">
+                <i class="fas fa-expand"></i> Ver en grande
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="band" id="aplicaciones">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><i class="fas fa-gears"></i> Aplicaciones</div>
+            <h2>Donde el PDF combinado aterriza el fenómeno en instrumentos y objetos reales.</h2>
+          </div>
+          <p>
+            La mejora principal frente al index anterior es que aquí las aplicaciones no quedan separadas de la
+            teoría. Cada una aparece con la ecuación mínima que la gobierna y con una lectura directa del efecto físico.
+          </p>
+        </div>
+
+        <div class="application-grid">
+          <article class="application-strip">
+            <div class="application-icon"><i class="fas fa-drafting-compass"></i></div>
+            <div>
+              <h3>Interferómetro de Michelson</h3>
+              <p>
+                Divide un haz, lo envía a dos espejos y vuelve a recombinarlo. Mover uno de los brazos altera la
+                diferencia de camino y desplaza el patrón de franjas.
+              </p>
+            </div>
+            <div class="application-meta">
+              <div class="meta-chip">\[ N = \frac{2\Delta d}{\lambda} \]</div>
+              <div class="meta-chip">Cada franja desplazada equivale a medir variaciones del orden de la longitud de onda.</div>
+            </div>
+          </article>
+
+          <article class="application-strip">
+            <div class="application-icon"><i class="fas fa-circle-dot"></i></div>
+            <div>
+              <h3>Anillos de Newton</h3>
+              <p>
+                Una cuña de aire entre lente y placa produce anillos concéntricos. La geometría del patrón revela
+                curvatura, uniformidad superficial y calidad óptica.
+              </p>
+            </div>
+            <div class="application-meta">
+              <div class="meta-chip">\[ r_m = \sqrt{m\lambda R} \]</div>
+              <div class="meta-chip">La dependencia radial convierte la interferencia en herramienta de metrología.</div>
+            </div>
+          </article>
+
+          <article class="application-strip">
+            <div class="application-icon"><i class="fas fa-fill-drip"></i></div>
+            <div>
+              <h3>Películas delgadas y recubrimientos</h3>
+              <p>
+                El espesor de una capa fina determina qué reflexión se refuerza y cuál se cancela. De ahí salen los
+                colores estructurales y los recubrimientos antirreflectantes.
+              </p>
+            </div>
+            <div class="application-meta">
+              <div class="meta-chip">\[ t_{min} = \frac{\lambda}{4n} \]</div>
+              <div class="meta-chip">Ese cuarto de longitud de onda es una regla de diseño extremadamente útil.</div>
+            </div>
+          </article>
+
+          <article class="application-strip">
+            <div class="application-icon"><i class="fas fa-headphones"></i></div>
+            <div>
+              <h3>ANC y batimientos</h3>
+              <p>
+                La cancelación activa busca contrafase; la afinación musical escucha pulsaciones. Ambos casos son
+                variantes del mismo problema: cómo se combinan amplitudes con fases cercanas.
+              </p>
+            </div>
+            <div class="application-meta">
+              <div class="meta-chip">\[ f_{bat} = |f_1 - f_2| \]</div>
+              <div class="meta-chip">Si la diferencia es cero, desaparece el batimiento y queda una sola frecuencia estable.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="recursos" class="band">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><i class="fas fa-layer-group"></i> Recursos finales</div>
+            <h2>Resumen de fórmulas, PDF y videos de apoyo.</h2>
+          </div>
+          <p>
+            El cierre junta lo mínimo que conviene tener a mano: las ecuaciones del cuaderno, el PDF original y los
+            enlaces que ya estaban dentro de Fisica3_cuaderno333, ahora integrados en el mismo diseño.
+          </p>
+        </div>
+
+        <div class="resources-grid">
+          <div class="formula-grid">
+            <article class="formula-card">
+              <strong>Superposición</strong>
+              <p>\( y_R = y_1 + y_2 \)</p>
+            </article>
+            <article class="formula-card">
+              <strong>Amplitud resultante</strong>
+              <p>\( A_R = 2A\cos(\phi/2) \)</p>
+            </article>
+            <article class="formula-card">
+              <strong>Máximos de Young</strong>
+              <p>\( y_m = m\lambda L/d \)</p>
+            </article>
+            <article class="formula-card">
+              <strong>Interfranja</strong>
+              <p>\( \Delta y = \lambda L/d \)</p>
+            </article>
+            <article class="formula-card">
+              <strong>Coherencia temporal</strong>
+              <p>\( L_c = \lambda^2/\Delta\lambda \)</p>
+            </article>
+            <article class="formula-card">
+              <strong>Michelson</strong>
+              <p>\( N = 2\Delta d/\lambda \)</p>
+            </article>
+            <article class="formula-card">
+              <strong>Película delgada</strong>
+              <p>\( 2nt = (m + 1/2)\lambda \)</p>
+            </article>
+            <article class="formula-card">
+              <strong>Batimientos</strong>
+              <p>\( f_{bat} = |f_1 - f_2| \)</p>
+            </article>
+          </div>
+
+          <div class="resource-stack">
+            <article class="resource-card">
+              <small>Documento base</small>
+              <h3>PDF combinado de interferencia</h3>
+              <p>
+                El documento interferencias de ondas-combinado.pdf sigue accesible y ahora funciona como base directa
+                de esta página. La nueva versión reorganiza su contenido para navegarlo sin depender de páginas rígidas.
+              </p>
+              <img class="resource-cover" src="Fisica3_cuaderno333/imagenes/waves_vintage.png" alt="Portada visual del PDF">
+              <div class="btn-row">
+                <a class="btn btn-primary" href="Fisica3_cuaderno333/interferencias de ondas-combinado.pdf" target="_blank" rel="noopener noreferrer">
+                  <i class="fas fa-file-pdf"></i> Abrir PDF
+                </a>
+                <a class="btn btn-secondary" href="#cuaderno"><i class="fas fa-book-open"></i> Ir al resumen</a>
+              </div>
+            </article>
+
+            <article class="resource-card">
+              <small>Video guía</small>
+              <h3>Interferencia de ondas</h3>
+              <p>Enlace reutilizado del cuaderno 333 para repasar la parte matemática y visual del tema central.</p>
+              <img class="resource-cover" src="Fisica3_cuaderno333/imagenes/interferencia de ondas.png" alt="Video de interferencia">
+              <div class="resource-foot">
+                <div class="btn-row">
+                  <a class="btn btn-primary" href="https://youtu.be/PfL1mqi-uro" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-circle-play"></i> Ver video
+                  </a>
+                </div>
+                <div id="qrInterferencia" class="qr-box" aria-label="QR video interferencia"></div>
+              </div>
+            </article>
+
+            <article class="resource-card">
+              <small>Complemento</small>
+              <h3>Ondas estacionarias y resonancia</h3>
+              <p>
+                Se mantiene como apoyo porque el mismo folder conecta interferencia con modos normales, nodos y
+                armónicos; útil si quieres cerrar la relación entre ambos temas.
+              </p>
+              <img class="resource-cover" src="Fisica3_cuaderno333/imagenes/ondas estacionarias.png" alt="Video de ondas estacionarias">
+              <div class="resource-foot">
+                <div class="btn-row">
+                  <a class="btn btn-primary" href="https://youtu.be/Opcentm_0RE" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-circle-play"></i> Ver complemento
+                  </a>
+                </div>
+                <div id="qrEstacionarias" class="qr-box" aria-label="QR video ondas estacionarias"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Página principal rediseñada para C:\Users\steve\OneDrive\Documentos\FisicaIII_Cuaderno2-main\index.html,
+        usando contenido, imágenes y animaciones de Fisica3_cuaderno333 y priorizando el tema
+        <strong>interferencias de ondas-combinado</strong>.
+      </footer>
+    </main>
+  </div>
+
+  <div id="labModal" class="modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="labModalTitle">Laboratorio</h3>
+        <button class="modal-close" id="closeLabModal" aria-label="Cerrar laboratorio"><i class="fas fa-times"></i></button>
+      </div>
+      <iframe id="labFrame" class="modal-frame" title="Laboratorio interactivo"></iframe>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <h3 id="lightboxTitle">Vista ampliada</h3>
+        <button class="modal-close" id="closeLightbox" aria-label="Cerrar imagen"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImage" alt="">
+        <p id="lightboxCopy"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const splash = document.getElementById("splashScreen");
+      const dismissSplashBtn = document.getElementById("dismissSplashBtn");
+      const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
+      const themeDots = Array.from(document.querySelectorAll(".theme-dot"));
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+      const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+      const modal = document.getElementById("labModal");
+      const modalTitle = document.getElementById("labModalTitle");
+      const labFrame = document.getElementById("labFrame");
+      const closeLabModal = document.getElementById("closeLabModal");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxTitle = document.getElementById("lightboxTitle");
+      const lightboxImage = document.getElementById("lightboxImage");
+      const lightboxCopy = document.getElementById("lightboxCopy");
+      const closeLightbox = document.getElementById("closeLightbox");
+      const canvas = document.getElementById("interferenceCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const state = {
+        lambdaNm: 560,
+        slitMm: 0.35,
+        distanceM: 1.6,
+        phaseDeg: 0,
+        probeMm: 0
+      };
+
+      const lambdaRange = document.getElementById("lambdaRange");
+      const slitRange = document.getElementById("slitRange");
+      const distanceRange = document.getElementById("distanceRange");
+      const phaseRange = document.getElementById("phaseRange");
+      const probeRange = document.getElementById("probeRange");
+
+      const lambdaValue = document.getElementById("lambdaValue");
+      const slitValue = document.getElementById("slitValue");
+      const distanceValue = document.getElementById("distanceValue");
+      const phaseValue = document.getElementById("phaseValue");
+      const probeValue = document.getElementById("probeValue");
+      const fringeValue = document.getElementById("fringeValue");
+      const deltaValue = document.getElementById("deltaValue");
+      const intensityValue = document.getElementById("intensityValue");
+      const conditionValue = document.getElementById("conditionValue");
+
+      function dismissSplash() {
+        if (splash.classList.contains("hidden")) return;
+        splash.classList.add("hidden");
+        window.setTimeout(() => {
+          splash.style.display = "none";
+        }, 720);
+      }
+
+      dismissSplashBtn.addEventListener("click", dismissSplash);
+      window.setTimeout(dismissSplash, 4800);
+
+      function setTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("interferencia_theme", theme);
+        themeDots.forEach(dot => {
+          dot.classList.toggle("active", dot.dataset.theme === theme);
+        });
+        try {
+          const frame = document.getElementById("labFrame");
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({ type: "setTheme", theme: theme }, "*");
+            frame.contentWindow.postMessage({ type: "themeChange", theme: theme }, "*");
+          }
+        } catch (error) {}
+      }
+
+      const savedTheme = localStorage.getItem("interferencia_theme") || "midnight";
+      setTheme(savedTheme);
+
+      themeDots.forEach(dot => {
+        dot.addEventListener("click", () => setTheme(dot.dataset.theme));
+      });
+
+      navButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          const target = document.getElementById(button.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          navButtons.forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.target === entry.target.id);
+          });
+        });
+      }, { threshold: 0.45 });
+
+      document.querySelectorAll("main section[id]").forEach(section => observer.observe(section));
+
+      tabButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          const targetId = button.dataset.tab;
+          tabButtons.forEach(btn => btn.classList.toggle("active", btn === button));
+          tabPanels.forEach(panel => panel.classList.toggle("active", panel.id === targetId));
+          if (window.renderMathInElement) renderMathInElement(document.getElementById(targetId), katexOptions);
+        });
+      });
+
+      function openLab(src, title) {
+        modalTitle.textContent = title || "Laboratorio";
+        labFrame.src = src;
+        labFrame.onload = function () {
+          const theme = localStorage.getItem("interferencia_theme") || "midnight";
+          try {
+            labFrame.contentWindow.postMessage({ type: "setTheme", theme: theme }, "*");
+            labFrame.contentWindow.postMessage({ type: "themeChange", theme: theme }, "*");
+          } catch (error) {}
+        };
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLab() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        labFrame.src = "";
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-open-lab]").forEach(trigger => {
+        trigger.addEventListener("click", () => openLab(trigger.dataset.openLab, trigger.dataset.title));
+      });
+
+      closeLabModal.addEventListener("click", closeLab);
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeLab();
+      });
+
+      function openLightbox(src, title, copy) {
+        lightboxTitle.textContent = title || "Vista ampliada";
+        lightboxImage.src = src;
+        lightboxImage.alt = title || "Imagen ampliada";
+        lightboxCopy.textContent = copy || "";
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeImageLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-lightbox-src]").forEach(trigger => {
+        trigger.addEventListener("click", () => {
+          openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxTitle, trigger.dataset.lightboxCopy);
+        });
+      });
+
+      closeLightbox.addEventListener("click", closeImageLightbox);
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeImageLightbox();
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeLab();
+          closeImageLightbox();
+        }
+      });
+
+      function wavelengthToColor(wavelength) {
+        let r = 0;
+        let g = 0;
+        let b = 0;
+        if (wavelength >= 380 && wavelength < 440) {
+          r = -(wavelength - 440) / (440 - 380);
+          g = 0;
+          b = 1;
+        } else if (wavelength < 490) {
+          r = 0;
+          g = (wavelength - 440) / (490 - 440);
+          b = 1;
+        } else if (wavelength < 510) {
+          r = 0;
+          g = 1;
+          b = -(wavelength - 510) / (510 - 490);
+        } else if (wavelength < 580) {
+          r = (wavelength - 510) / (580 - 510);
+          g = 1;
+          b = 0;
+        } else if (wavelength < 645) {
+          r = 1;
+          g = -(wavelength - 645) / (645 - 580);
+          b = 0;
+        } else {
+          r = 1;
+          g = 0;
+          b = 0;
+        }
+
+        let factor = 1;
+        if (wavelength > 700 || wavelength < 420) factor = 0.55;
+        else if (wavelength < 440) factor = 0.3 + 0.7 * (wavelength - 380) / (440 - 380);
+        else if (wavelength > 645) factor = 0.3 + 0.7 * (780 - wavelength) / (780 - 645);
+
+        return {
+          r: Math.round(255 * r * factor),
+          g: Math.round(255 * g * factor),
+          b: Math.round(255 * b * factor)
+        };
+      }
+
+      function rgba(color, alpha) {
+        return "rgba(" + color.r + "," + color.g + "," + color.b + "," + alpha + ")";
+      }
+
+      function updateLabels() {
+        lambdaValue.textContent = state.lambdaNm.toFixed(0) + " nm";
+        slitValue.textContent = state.slitMm.toFixed(2) + " mm";
+        distanceValue.textContent = state.distanceM.toFixed(2) + " m";
+        phaseValue.textContent = state.phaseDeg.toFixed(0) + "°";
+        probeValue.textContent = state.probeMm.toFixed(1) + " mm";
+      }
+
+      function updatePhysicsReadout() {
+        const lambda = state.lambdaNm * 1e-9;
+        const slit = state.slitMm * 1e-3;
+        const distance = state.distanceM;
+        const y = state.probeMm * 1e-3;
+        const delta = slit * y / distance;
+        const phi0 = state.phaseDeg * Math.PI / 180;
+        const totalPhase = (2 * Math.PI * delta / lambda) + phi0;
+        const intensity = Math.pow(Math.cos(totalPhase / 2), 2);
+        const fringe = (lambda * distance / slit) * 1e3;
+
+        fringeValue.textContent = fringe.toFixed(2) + " mm";
+        deltaValue.textContent = (delta * 1e6).toFixed(3) + " µm";
+        intensityValue.textContent = Math.round(intensity * 100) + "%";
+
+        const nearInteger = Math.abs((delta / lambda) - Math.round(delta / lambda));
+        const nearHalf = Math.abs((delta / lambda) - (Math.round(delta / lambda - 0.5) + 0.5));
+
+        if (Math.abs(y) < 1e-6 && state.phaseDeg === 0) {
+          conditionValue.textContent = "Máximo central";
+        } else if (nearInteger < 0.08) {
+          conditionValue.textContent = "Constructiva";
+        } else if (nearHalf < 0.08) {
+          conditionValue.textContent = "Destructiva";
+        } else {
+          conditionValue.textContent = "Intermedia";
+        }
+      }
+
+      function drawInterferenceLab(time) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const leftX = 150;
+        const screenX = w - 140;
+        const centerY = h / 2;
+        const screenTop = 120;
+        const screenBottom = h - 120;
+        const screenHeight = screenBottom - screenTop;
+        const sourceGapPx = Math.max(36, Math.min(136, state.slitMm * 220));
+        const s1y = centerY - sourceGapPx / 2;
+        const s2y = centerY + sourceGapPx / 2;
+        const color = wavelengthToColor(state.lambdaNm);
+        const phasePulse = time * 0.0026;
+        const probeY = centerY - (state.probeMm / 18) * (screenHeight / 2);
+        const lambda = state.lambdaNm * 1e-9;
+        const slit = state.slitMm * 1e-3;
+        const distance = state.distanceM;
+        const phi0 = state.phaseDeg * Math.PI / 180;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const bg = getComputedStyle(document.documentElement).getPropertyValue("--canvas-glow").trim() || "rgba(47,227,255,0.2)";
+        const grad = ctx.createRadialGradient(w * 0.52, h * 0.5, 20, w * 0.52, h * 0.5, w * 0.48);
+        grad.addColorStop(0, bg);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.05)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 12; i += 1) {
+          const x = 90 + i * 86;
+          ctx.beginPath();
+          ctx.moveTo(x, 80);
+          ctx.lineTo(x, h - 80);
+          ctx.stroke();
+        }
+        for (let i = 0; i < 7; i += 1) {
+          const y = 90 + i * 80;
+          ctx.beginPath();
+          ctx.moveTo(80, y);
+          ctx.lineTo(w - 80, y);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        ctx.fillRect(110, screenTop - 18, 18, screenHeight + 36);
+        ctx.clearRect(110, s1y - 10, 18, 20);
+        ctx.clearRect(110, s2y - 10, 18, 20);
+        ctx.strokeStyle = "rgba(255,255,255,0.15)";
+        ctx.strokeRect(110, screenTop - 18, 18, screenHeight + 36);
+
+        for (let i = 0; i < 12; i += 1) {
+          const radius = 34 + i * 38 + ((phasePulse * 80) % 38);
+          ctx.beginPath();
+          ctx.arc(leftX, s1y, radius, -0.45, 0.45);
+          ctx.strokeStyle = rgba(color, Math.max(0.02, 0.22 - i * 0.016));
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(leftX, s2y, radius, -0.45, 0.45);
+          ctx.strokeStyle = rgba(color, Math.max(0.02, 0.22 - i * 0.016));
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = rgba(color, 0.96);
+        ctx.beginPath();
+        ctx.arc(leftX, s1y, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(leftX, s2y, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        const screenGrad = ctx.createLinearGradient(screenX, screenTop, screenX, screenBottom);
+        screenGrad.addColorStop(0, "rgba(255,255,255,0.06)");
+        screenGrad.addColorStop(1, "rgba(255,255,255,0.1)");
+        ctx.fillStyle = screenGrad;
+        ctx.fillRect(screenX, screenTop, 26, screenHeight);
+
+        for (let py = screenTop; py <= screenBottom; py += 1) {
+          const relative = (centerY - py) / (screenHeight / 2) * 18;
+          const yMeters = relative * 1e-3;
+          const delta = slit * yMeters / distance;
+          const totalPhase = (2 * Math.PI * delta / lambda) + phi0;
+          const intensity = Math.pow(Math.cos(totalPhase / 2), 2);
+          const stripe = ctx.createLinearGradient(screenX + 4, py, screenX + 22, py);
+          stripe.addColorStop(0, rgba(color, 0.08 + intensity * 0.24));
+          stripe.addColorStop(1, "rgba(255,255,255," + (0.05 + intensity * 0.92).toFixed(3) + ")");
+          ctx.fillStyle = stripe;
+          ctx.fillRect(screenX + 4, py, 18, 1.2);
+        }
+
+        ctx.strokeStyle = "rgba(255,255,255,0.14)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(leftX, s1y);
+        ctx.lineTo(screenX, probeY);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(leftX, s2y);
+        ctx.lineTo(screenX, probeY);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(255,255,255,0.85)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(screenX + 13, probeY, 6.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.beginPath();
+        ctx.arc(screenX + 13, probeY, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(255,255,255,0.82)";
+        ctx.font = "700 22px Outfit, sans-serif";
+        ctx.fillText("Pantalla", screenX - 20, screenTop - 28);
+        ctx.fillText("Rendijas", 84, screenTop - 28);
+
+        ctx.font = "500 18px Inter, sans-serif";
+        ctx.fillStyle = "rgba(255,255,255,0.64)";
+        ctx.fillText("d = " + state.slitMm.toFixed(2) + " mm", 74, screenBottom + 34);
+        ctx.fillText("L = " + state.distanceM.toFixed(2) + " m", screenX - 16, screenBottom + 34);
+
+        updatePhysicsReadout();
+        requestAnimationFrame(drawInterferenceLab);
+      }
+
+      function syncState() {
+        state.lambdaNm = Number(lambdaRange.value);
+        state.slitMm = Number(slitRange.value) / 100;
+        state.distanceM = Number(distanceRange.value) / 100;
+        state.phaseDeg = Number(phaseRange.value);
+        state.probeMm = Number(probeRange.value);
+        updateLabels();
+      }
+
+      [lambdaRange, slitRange, distanceRange, phaseRange, probeRange].forEach(input => {
+        input.addEventListener("input", syncState);
+      });
+
+      syncState();
+      requestAnimationFrame(drawInterferenceLab);
+
+      if (typeof QRCode !== "undefined") {
+        new QRCode("qrInterferencia", {
+          text: "https://youtu.be/PfL1mqi-uro",
+          width: 76,
+          height: 76,
+          colorDark: "#1ef2ff",
+          colorLight: "transparent",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+
+        new QRCode("qrEstacionarias", {
+          text: "https://youtu.be/Opcentm_0RE",
+          width: 76,
+          height: 76,
+          colorDark: "#ff875f",
+          colorLight: "transparent",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+
+      const katexOptions = {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false }
+        ],
+        throwOnError: false
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.renderMathInElement) renderMathInElement(document.body, katexOptions);
+      });
+
+      (function splashAnimation() {
+        const splashCanvas = document.getElementById("splashCanvas");
+        const splashCtx = splashCanvas.getContext("2d");
+        let width = 0;
+        let height = 0;
+        const particles = Array.from({ length: 84 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1 + Math.random() * 2.2,
+          vx: (Math.random() - 0.5) * 0.0009,
+          vy: (Math.random() - 0.5) * 0.0009
+        }));
+
+        function resizeSplash() {
+          width = splashCanvas.width = window.innerWidth * devicePixelRatio;
+          height = splashCanvas.height = window.innerHeight * devicePixelRatio;
+          splashCtx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        }
+
+        function drawSplash(time) {
+          if (splash.style.display === "none") return;
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          splashCtx.clearRect(0, 0, width, height);
+
+          splashCtx.strokeStyle = "rgba(255,255,255,0.035)";
+          splashCtx.lineWidth = 1;
+          for (let x = 0; x < w; x += 72) {
+            splashCtx.beginPath();
+            splashCtx.moveTo(x, 0);
+            splashCtx.lineTo(x, h);
+            splashCtx.stroke();
+          }
+          for (let y = 0; y < h; y += 72) {
+            splashCtx.beginPath();
+            splashCtx.moveTo(0, y);
+            splashCtx.lineTo(w, y);
+            splashCtx.stroke();
+          }
+
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = 1;
+            if (p.x > 1) p.x = 0;
+            if (p.y < 0) p.y = 1;
+            if (p.y > 1) p.y = 0;
+            splashCtx.beginPath();
+            splashCtx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+            splashCtx.fillStyle = "rgba(255,255,255,0.22)";
+            splashCtx.fill();
+          });
+
+          const t = time * 0.0016;
+          const cx1 = w * 0.18;
+          const cx2 = w * 0.18 + 68;
+          const cy = h * 0.36;
+          const maxR = 170;
+          for (let r = 0; r < maxR; r += 7) {
+            const alpha = Math.max(0, 0.28 - r / 820);
+            const phase = Math.cos(r * 0.17 - t * 4.2);
+            if (phase > 0) {
+              splashCtx.beginPath();
+              splashCtx.arc(cx1, cy, r, 0, Math.PI * 2);
+              splashCtx.strokeStyle = "rgba(47,227,255," + (alpha * phase).toFixed(3) + ")";
+              splashCtx.stroke();
+              splashCtx.beginPath();
+              splashCtx.arc(cx2, cy, r, 0, Math.PI * 2);
+              splashCtx.strokeStyle = "rgba(255,111,77," + (alpha * phase).toFixed(3) + ")";
+              splashCtx.stroke();
+            }
+          }
+
+          const waveY = h * 0.17;
+          splashCtx.beginPath();
+          for (let x = 0; x < w; x += 2) {
+            const y = waveY + 34 * Math.sin((Math.PI * 4 / w) * x) * Math.cos(t * 2.6);
+            if (x === 0) splashCtx.moveTo(x, y);
+            else splashCtx.lineTo(x, y);
+          }
+          splashCtx.strokeStyle = "rgba(255,111,77,0.86)";
+          splashCtx.lineWidth = 2.4;
+          splashCtx.stroke();
+
+          const bottomY = h * 0.82;
+          splashCtx.beginPath();
+          for (let x = 0; x < w; x += 2) {
+            const y = bottomY + 22 * Math.sin(0.018 * x * Math.PI + t * 2.4);
+            if (x === 0) splashCtx.moveTo(x, y);
+            else splashCtx.lineTo(x, y);
+          }
+          splashCtx.strokeStyle = "rgba(47,227,255,0.58)";
+          splashCtx.lineWidth = 2.1;
+          splashCtx.stroke();
+
+          const rightX = w * 0.78;
+          const baseY = h * 0.34;
+          const length = 220;
+          splashCtx.strokeStyle = "rgba(255,209,102,0.7)";
+          splashCtx.lineWidth = 2;
+          for (let i = 0; i < 3; i += 1) {
+            splashCtx.beginPath();
+            for (let x = 0; x <= length; x += 3) {
+              const px = rightX - length / 2 + x;
+              const py = baseY + i * 56 + (24 / (i + 1)) * Math.sin((i + 1) * Math.PI * x / length) * Math.cos(t * (2.1 + i));
+              if (x === 0) splashCtx.moveTo(px, py);
+              else splashCtx.lineTo(px, py);
+            }
+            splashCtx.stroke();
+          }
+
+          requestAnimationFrame(drawSplash);
+        }
+
+        resizeSplash();
+        window.addEventListener("resize", resizeSplash);
+        requestAnimationFrame(drawSplash);
+      })();
+    })();
+  </script>
+</body>
+</html>

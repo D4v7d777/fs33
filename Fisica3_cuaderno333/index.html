@@ -1,0 +1,1199 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Física III | Interferencia y Ondas Estacionarias</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="authors">harold ordoñez and steven david</div>
+      <h1 class="logo">FISICA III</h1>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <button class="nav-btn" onclick="appState.goHome()">
+        <i class="fas fa-home"></i> <span>Inicio</span>
+      </button>
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" style="margin-bottom: 5px;">
+        <i class="fas fa-sun" id="themeIcon"></i> <span id="themeLabel">Modo Claro</span>
+      </button>
+      <div id="themeSelectorSidebar" style="display:flex; justify-content:center; gap:8px; padding:5px 0 15px 0; flex-wrap:wrap">
+        <button onclick="setTheme('light')" title="Light" style="width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,0,0,0.2);background:#FAFAF8;cursor:pointer;"></button>
+        <button onclick="setTheme('dark')" title="Dark" style="width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,245,255,0.3);background:#0E0E10;cursor:pointer;"></button>
+        <button onclick="setTheme('forest')" title="Forest" style="width:24px;height:24px;border-radius:50%;border:2px solid rgba(127,212,76,0.3);background:#1B2D1A;cursor:pointer;"></button>
+        <button onclick="setTheme('neon')" title="Neon" style="width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,0,127,0.4);background:#000;cursor:pointer;"></button>
+        <button onclick="setTheme('ocean')" title="Ocean" style="width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,183,255,0.4);background:#001B3A;cursor:pointer;"></button>
+        <button onclick="setTheme('sunset')" title="Sunset" style="width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,107,0,0.4);background:#2D1005;cursor:pointer;"></button>
+        <button onclick="setTheme('aurora')" title="Aurora" style="width:24px;height:24px;border-radius:50%;border:2px solid rgba(22,255,189,0.4);background:#002920;cursor:pointer;"></button>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ═══ MAIN CONTENT AREA ═══ -->
+  <main class="main-content">
+
+    <!-- ── VIEW 1: DASHBOARD HOME ── -->
+    <div id="view-home" class="view-panel active">
+      <h2 class="view-title">Módulo Avanzado de Física III</h2>
+      
+      <!-- Notebook Grid -->
+      <div class="dashboard-grid">
+        <div class="dash-card notebook-card" onclick="appState.openNotebook(1)" style="--neon-accent:#00f3ff;">
+          <div class="dash-icon"><i class="fas fa-water"></i></div>
+          <h3>Interferencia</h3>
+          <p>Superposición y Fenómenos Ondulatorios</p>
+          <div class="glow-effect"></div>
+        </div>
+        
+        <div class="dash-card notebook-card" onclick="appState.openNotebook(2)" style="--neon-accent:#ff0055;">
+          <div class="dash-icon"><i class="fas fa-guitar"></i></div>
+          <h3>Ondas Estacionarias</h3>
+          <p>Armónicos y Resonancia</p>
+          <div class="glow-effect"></div>
+        </div>
+      </div>
+
+      <h2 class="view-title" style="margin-top: 40px; color: #00f3ff;"><i class="fas fa-bolt"></i> Animaciones: Interferencia</h2>
+      <div class="dashboard-grid anim-grid">
+        <div class="dash-card anim-card" onclick="appState.openIframe('./animaciones/tanque-ondas.html','Tanque de Ondas 2D')">
+          <div class="anim-preview"><i class="fas fa-braille" style="font-size:3rem;color:#00f3ff;position:relative"></i></div>
+          <div class="anim-info"><h3>Tanque de Ondas</h3><p>Simulador Ripple Tank (2 fuentes)</p></div>
+        </div>
+        <div class="dash-card anim-card" onclick="appState.openIframe('./animaciones/young-rendija.html','Experimento de Young')">
+          <div class="anim-preview"><i class="fas fa-grip-lines-vertical" style="font-size:3rem;color:#00f3ff;position:relative"></i></div>
+          <div class="anim-info"><h3>Experimento de Young</h3><p>Doble rendija e interferencia luminosa</p></div>
+        </div>
+        <div class="dash-card anim-card" onclick="appState.openIframe('./animaciones/superposicion-1d.html','Superposición 1D')">
+          <div class="anim-preview"><i class="fas fa-wave-square" style="font-size:3rem;color:#00f3ff;position:relative"></i></div>
+          <div class="anim-info"><h3>Superposición de Ondas</h3><p>Fase, constructiva y destructiva</p></div>
+        </div>
+        <div class="dash-card anim-card" onclick="appState.openIframe('./animaciones/reflexion-ondas.html','Reflexión en Extremos')">
+          <div class="anim-preview"><i class="fas fa-sync" style="font-size:3rem;color:#00f3ff;position:relative"></i></div>
+          <div class="anim-info"><h3>Reflexión</h3><p>Inversión de fase en frontera rígida/libre</p></div>
+        </div>
+      </div>
+
+      <h2 class="view-title" style="margin-top: 40px; color: #ff0055;"><i class="fas fa-guitar"></i> Animaciones: Estacionarias</h2>
+      <div class="dashboard-grid anim-grid">
+        <div class="dash-card anim-card" onclick="appState.openIframe('./animaciones/guitarra.html','Cuerda de Guitarra (Armónicos)')">
+          <div class="anim-preview"><i class="fas fa-music" style="font-size:3rem;color:#ff0055;position:relative"></i></div>
+          <div class="anim-info"><h3>La Guitarra Interactiva</h3><p>Modos normales de vibración en una cuerda</p></div>
+        </div>
+        <div class="dash-card anim-card" onclick="appState.openIframe('./animaciones/tubos-sonoros.html','Tubos Sonoros')">
+          <div class="anim-preview"><i class="fas fa-drum-steelpan" style="font-size:3rem;color:#ff0055;position:relative"></i></div>
+          <div class="anim-info"><h3>Tubos Sonoros</h3><p>Acústica en extremos cerrados y abiertos</p></div>
+        </div>
+        <div class="dash-card anim-card" onclick="appState.openIframe('./animaciones/figuras-chladni.html','Figuras de Chladni')">
+          <div class="anim-preview"><i class="fas fa-atom" style="font-size:3rem;color:#ff0055;position:relative"></i></div>
+          <div class="anim-info"><h3>Placas de Chladni</h3><p>Patrones nodales en superficies 2D</p></div>
+        </div>
+        <div class="dash-card anim-card" onclick="appState.openIframe('./animaciones/resonador.html','Resonancia y Frecuencia')">
+          <div class="anim-preview"><i class="fas fa-chart-line" style="font-size:3rem;color:#ff0055;position:relative"></i></div>
+          <div class="anim-info"><h3>Resonancia</h3><p>Gráfica de amplitud vs frecuencia impulsora</p></div>
+        </div>
+      </div>
+
+      <!-- ── Videos Guía ── -->
+      <h2 class="view-title" style="margin-top: 40px;"><i class="fas fa-play-circle"></i> Videos Guía</h2>
+      <div class="video-grid">
+        <div class="video-card">
+          <a href="https://youtu.be/PfL1mqi-uro" target="_blank" style="text-decoration:none; display:block; position:relative;">
+            <div class="video-wrapper"><img src="imagenes/interferencia de ondas.png" alt="Video Interferencia" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px 12px 0 0;"></div>
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:3rem;color:rgba(255,255,255,0.8);"><i class="fas fa-play-circle" style="color:#ff0000; background:#fff; border-radius:50%;"></i></div>
+          </a>
+          <div class="anim-info"><h3>Interferencia de Ondas</h3><p>Principios fundamentales matemáticos</p></div>
+          <div style="display:flex;justify-content:center;margin-top:8px;"><div id="qr-interferencia" style="width:80px;height:80px;"></div></div>
+        </div>
+        <div class="video-card">
+          <a href="https://youtu.be/Opcentm_0RE" target="_blank" style="text-decoration:none; display:block; position:relative;">
+            <div class="video-wrapper"><img src="imagenes/ondas estacionarias.png" alt="Video Ondas Estacionarias" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px 12px 0 0;"></div>
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:3rem;color:rgba(255,255,255,0.8);"><i class="fas fa-play-circle" style="color:#ff0000; background:#fff; border-radius:50%;"></i></div>
+          </a>
+          <div class="anim-info"><h3>Ondas Estacionarias</h3><p>Modos de vibración y resonancia</p></div>
+          <div style="display:flex;justify-content:center;margin-top:8px;"><div id="qr-estacionarias" style="width:80px;height:80px;"></div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!--  VIEW 2: NOTEBOOK 1 — INTERFERENCIA DE ONDAS (7 páginas)     -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <div id="view-nb1" class="view-panel notebook-view">
+      <div class="notebook-header">
+        <button class="btn btn-back" onclick="appState.goHome()"><i class="fas fa-arrow-left"></i> Volver</button>
+        <h2>Cuaderno: Interferencia de Ondas</h2>
+        <div class="book-actions"><button class="btn btn-icon" onclick="BookCtrl.fullscreen('nb1')" title="Pantalla completa"><i class="fas fa-expand"></i></button></div>
+      </div>
+
+      <div class="book-scene" id="scene-nb1">
+        <div class="spiral-spine" id="spine-nb1"></div>
+        <div class="book" id="book-nb1">
+
+          <!-- ═══ HOJA 1: PORTADA + PRINCIPIO DE SUPERPOSICIÓN ═══ -->
+          <div class="page" style="z-index:9">
+            <div class="page-front" style="background: linear-gradient(135deg, #0f172a 0%, #001a33 50%, #002244 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+                <div style="font-size: 5rem; color: #00f3ff; margin-bottom: 20px; text-shadow: 0 0 30px rgba(0,243,255,0.5);"><i class="fas fa-water"></i></div>
+                <h1 style="color: #fff; font-size: 2.5rem; text-transform: uppercase; text-shadow: 0 0 15px #00f3ff; letter-spacing: 3px;">Interferencia<br>de Ondas</h1>
+                <p style="color: #00f3ff; letter-spacing: 2px; margin-top: 10px;">FÍSICA III — GUÍA ACADÉMICA</p>
+                <p style="color: rgba(255,255,255,0.5); margin-top: 20px; font-style: italic;">"Cuando dos trenes de onda se encuentran, el resultado es simplemente la suma algebraica de los desplazamientos individuales."</p>
+                <svg viewBox="0 0 100 20" style="width: 80%; margin-top: 30px; stroke: #00f3ff; fill: transparent; stroke-width: 0.5;">
+                  <path d="M0,10 Q25,0 50,10 T100,10" />
+                  <path d="M0,15 Q25,5 50,15 T100,15" opacity="0.5"/>
+                </svg>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">1</div>
+              <h3><i class="fas fa-layer-group" style="color:var(--neon-blue)"></i> Principio de Superposición</h3>
+              <p>Cuando dos o más ondas se cruzan en el mismo medio, el desplazamiento neto en cualquier punto es la <strong>suma algebraica</strong> de los desplazamientos individuales. Este es el principio fundamental que rige toda la interferencia.</p>
+              <div class="math-block boxed-eq">\[ y(x,t) = y_1(x,t) + y_2(x,t) \]</div>
+              <div class="nb-concept">
+                Para que la interferencia sea estable y observable, las fuentes deben ser <strong>coherentes</strong>: mantener una diferencia de fase constante y poseer la misma frecuencia.
+              </div>
+              <p>Consideremos dos ondas armónicas idénticas viajando en la misma dirección pero con distinta fase:</p>
+              <div class="math-block">\[ y_1 = A\sin(kx - \omega t) \]</div>
+              <div class="math-block">\[ y_2 = A\sin(kx - \omega t + \phi) \]</div>
+              <p>Donde $k = 2\pi/\lambda$ es el <strong>número de onda</strong> y $\omega = 2\pi f$ la <strong>frecuencia angular</strong>.</p>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 2: CONSTRUCTIVA + DESTRUCTIVA ═══ -->
+          <div class="page" style="z-index:8">
+            <div class="page-front tex-content">
+              <div class="page-number">2</div>
+              <h3><i class="fas fa-plus-circle" style="color:#ab80ff"></i> Interferencia Constructiva</h3>
+              <p>Utilizando la identidad trigonométrica $\sin\alpha + \sin\beta = 2\cos\!\left(\frac{\alpha-\beta}{2}\right)\sin\!\left(\frac{\alpha+\beta}{2}\right)$, la resultante es:</p>
+              <div class="math-block">\[ y_R = \left[ 2A\cos\!\left(\frac{\phi}{2}\right) \right] \sin\!\left(kx - \omega t + \frac{\phi}{2}\right) \]</div>
+              <p>La <strong>amplitud resultante</strong> es $A_R = 2A\cos(\phi/2)$.</p>
+              <div class="nb-divider">Condición Constructiva</div>
+              <p><strong>Máxima intensidad</strong> ($A_R = 2A$) cuando las ondas están en fase:</p>
+              <div class="math-block boxed-eq">\[ \phi = 2n\pi \quad \Longleftrightarrow \quad \Delta x = n\lambda \]</div>
+              <div style="display:flex; justify-content:center; margin:12px 0;">
+                <img src="imagenes/interference_geometric.png" style="width:100%; max-width:280px; border-radius:8px; border:2px solid var(--neon-blue); box-shadow:0 0 15px rgba(0,243,255,0.2);" alt="Interferencia Constructiva">
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.5)"><em>Ilustración geométrica de franjas constructivas</em></p>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">3</div>
+              <h3><i class="fas fa-minus-circle" style="color:#ff6b9d"></i> Interferencia Destructiva</h3>
+              <p>Si las ondas están desfasadas exactamente medio ciclo (180°), los valles de una coinciden con las crestas de otra, anulándose mutuamente. Por principio de termodinámica, la energía no se destruye; simplemente se espacializa hacia los máximos contiguos.</p>
+              <div class="nb-divider">Condición Destructiva</div>
+              <p>Para la cancelación total ($A_R = 0$), se requiere $\cos(\phi/2) = 0$:</p>
+              <div class="math-block boxed-eq">\[ \phi = (2n + 1)\pi \quad \Longleftrightarrow \quad \Delta x = \left(n + \tfrac{1}{2}\right)\lambda \]</div>
+              <p>La intensidad transversal promedio que viaja en el medio viene dada por:</p>
+              <div class="math-block">\[ I = I_{máx}\cos^2\!\left(\frac{\phi}{2}\right) \]</div>
+              <div class="nb-tip">
+                <span class="tip-icon">🎧</span>
+                <span><strong>Aplicación Tecnológica:</strong> Los audífonos con <em>Cancelación Activa de Ruido (ANC)</em> usan micrófonos para grabar el ambiente y secretamente emiten una onda sonora de igual amplitud pero desfasada $\pi$ radianes (180°). El resultado en tu tímpano es $\Delta r \approx \lambda/2$, logrando el silencio por interferencia destructiva.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 3: EXPERIMENTO DE YOUNG ═══ -->
+          <div class="page" style="z-index:7">
+            <div class="page-front tex-content">
+              <div class="page-number">4</div>
+              <h3><i class="fas fa-grip-lines-vertical" style="color:#ab80ff"></i> Experimento de Young</h3>
+              <p>En 1801, <strong>Thomas Young</strong> demostró la naturaleza ondulatoria de la luz haciendo pasar un haz por dos rendijas finas separadas una distancia $d$. En una pantalla lejana a distancia $L$, aparecen franjas brillantes y oscuras.</p>
+              <div style="display:flex; justify-content:center; margin:12px 0;">
+                <img src="imagenes/young_doble_rendija.png" style="width:100%; max-width:280px; border-radius:8px; border:2px solid #ab80ff; box-shadow:0 0 15px rgba(171,128,255,0.2);" alt="Experimento de Young - Acuarela">
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.5)"><em>Estilo acuarela: La doble rendija de Young</em></p>
+              <div class="nb-divider">Posición de Máximos</div>
+              <p>Para ángulos pequeños ($\sin\theta \approx \tan\theta \approx y/L$), la diferencia de camino óptico entre las dos rendijas es $\Delta = d\sin\theta$. Los máximos brillantes ocurren cuando:</p>
+              <div class="math-block boxed-eq">\[ y_{\text{máx}} = m \frac{\lambda L}{d} \quad (m = 0, \pm1, \pm2\dots) \]</div>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">5</div>
+              <h3><i class="fas fa-ruler-combined" style="color:#00f3ff"></i> Patrón de Intensidad de Young</h3>
+              <p>La distribución de intensidad en la pantalla tiene un perfil cosenoidal:</p>
+              <div class="math-block boxed-eq">\[ I(y) = I_0 \cos^2\!\left(\frac{\pi d y}{\lambda L}\right) \]</div>
+              <p>Donde $I_0 = 4A^2$ es la intensidad máxima (constructiva), $d$ es la separación entre rendijas, $\lambda$ la longitud de onda y $L$ la distancia a la pantalla.</p>
+              <div class="nb-divider">Posición de Mínimos</div>
+              <div class="math-block">\[ y_{\text{mín}} = \left(m + \tfrac{1}{2}\right) \frac{\lambda L}{d} \]</div>
+              <div class="nb-divider">Separación entre Franjas</div>
+              <p>La distancia entre dos máximos consecutivos (interfranja) es constante:</p>
+              <div class="math-block boxed-eq">\[ \Delta y = \frac{\lambda L}{d} \]</div>
+              <div class="nb-tip">
+                <span class="tip-icon">🔬</span>
+                <span>Nota que si aumentas $d$, las franjas se acercan. Si aumentas $\lambda$ (color rojo vs azul), las franjas se separan. ¡La animación de Young te permite verificar esto en tiempo real!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 4: COHERENCIA + INTERFERÓMETRO ═══ -->
+          <div class="page" style="z-index:6">
+            <div class="page-front tex-content">
+              <div class="page-number">6</div>
+              <h3><i class="fas fa-satellite-dish" style="color:var(--neon-blue)"></i> Coherencia Temporal y Espacial</h3>
+              <p>Dos fuentes son <strong>coherentes</strong> si mantienen una relación de fase constante en el tiempo. Existen dos tipos:</p>
+              <div class="nb-divider">Coherencia Temporal</div>
+              <p>Depende del <strong>ancho espectral</strong> $\Delta\lambda$ del emisor. Define la longitud de coherencia:</p>
+              <div class="math-block">\[ L_c = \frac{\lambda^2}{\Delta\lambda} \]</div>
+              <p>Un láser tiene $L_c \sim$ metros (alta coherencia); una bombilla $L_c \sim$ micras (baja coherencia).</p>
+              <div class="nb-divider">Coherencia Espacial</div>
+              <p>Depende del tamaño angular de la fuente. Fuentes puntuales (estrellas) tienen alta coherencia espacial. Fuentes extendidas la pierden.</p>
+              <div style="display:flex; justify-content:center; margin:12px 0;">
+                <img src="imagenes/cuad_interferencia1.png" style="width:100%; max-width:280px; border-radius:8px; border:2px solid var(--neon-blue); box-shadow:0 0 15px rgba(0,243,255,0.2);" alt="Coherencia">
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.5)"><em>Franjas luminosas y patrones coherentes</em></p>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">7</div>
+              <h3><i class="fas fa-drafting-compass" style="color:#ffab40"></i> El Interferómetro de Michelson</h3>
+              <p>Un dispositivo óptico que divide un haz en dos recorridos perpendiculares mediante un <strong>divisor de haz</strong> (espejo semitransparente). Cuando se recombinan, las diferencias nanométricas en camino óptico generan patrones de interferencia visibles.</p>
+              <div class="nb-divider">Funcionamiento</div>
+              <p><strong>1.</strong> Un haz incide en un espejo semitransparente a 45°.<br>
+              <strong>2.</strong> Se divide: un rayo va al espejo M₁ y otro al espejo M₂.<br>
+              <strong>3.</strong> Ambos retornan al divisor y se recombinan en un detector.</p>
+              <p>Si la diferencia de camino es $\Delta d$, el número de franjas que se desplazan es:</p>
+              <div class="math-block boxed-eq">\[ N = \frac{2\Delta d}{\lambda} \]</div>
+              <div class="nb-tip">
+                <span class="tip-icon">🏆</span>
+                <span>Michelson y Morley usaron este interferómetro en 1887 para medir el "éter luminífero", ¡y su resultado nulo ayudó a Einstein a desarrollar la relatividad especial!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 5: INTERFERENCIA EN PELÍCULAS DELGADAS ═══ -->
+          <div class="page" style="z-index:5">
+            <div class="page-front tex-content">
+              <div class="page-number">8</div>
+              <h3><i class="fas fa-fill-drip" style="color:#39ff14"></i> Películas Delgadas</h3>
+              <p>Las <strong>burbujas de jabón</strong> y las manchas de aceite sobre agua producen colores vívidos debido a interferencia en películas delgadas. La luz se refleja parcialmente en la superficie superior e inferior de la película.</p>
+              <div class="nb-divider">Espesor Mínimo para Constructiva</div>
+              <p>Para una película de índice de refracción $n$ e incidencia normal, hay un cambio de fase de $\pi$ en la reflexión con el medio más denso (como aire a jabón). Condición constructiva para luz reflejada:</p>
+              <div class="math-block boxed-eq">\[ 2nt = \left(m + \tfrac{1}{2}\right)\lambda \quad (m = 0,1,2\dots) \]</div>
+              <p>Donde $t$ es el espesor de la película y $n$ el índice. Aplicaciones biológicas: las alas de algunas mariposas o las capas translúcidas de los escarabajos no tienen pigmento, sino microestructuras que generan color por <strong>interferencia estructural o constructiva de capa fina</strong>.</p>
+              <div class="math-block">\[ t_{\min} = \frac{\lambda}{4n} \]</div>
+              <div style="display:flex; justify-content:center; margin:12px 0;">
+                <img src="imagenes/interf_biolumin.png" style="width:100%; max-width:280px; border-radius:8px; border:2px solid #39ff14; box-shadow:0 0 15px rgba(57,255,20,0.2);" alt="Interferencia Estructural y Bioluminiscencia">
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.5)"><em>Macro hiperrealista: colores neón en películas delgadas</em></p>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">9</div>
+              <h3><i class="fas fa-bullseye" style="color:#ff6b9d"></i> Anillos de Newton</h3>
+              <p>Cuando una lente plano-convexa se coloca sobre una placa plana de vidrio, la cuña de aire entre ambas superficies produce anillos concéntricos de interferencia llamados <strong>Anillos de Newton</strong>.</p>
+              <div class="nb-divider">Radio del m-ésimo anillo oscuro</div>
+              <div class="math-block boxed-eq">\[ r_m = \sqrt{m\lambda R} \]</div>
+              <p>Donde $R$ es el radio de curvatura de la lente y $m$ el número del anillo ($m=0$ corresponde al centro oscuro).</p>
+              <div class="nb-divider">Aplicaciones Prácticas</div>
+              <p>• <strong>Recubrimientos antirreflectantes:</strong> Se calibra el espesor de las capas delgadas para cancelar la luz reflejada ($t = \lambda/4n$).<br>
+              • <strong>Control de calidad óptica:</strong> Los anillos de Newton revelan irregularidades en superficies pulidas, para verificar la curvatura perfecta de lentes.<br>
+              • <strong>Espectroscopía:</strong> Los filtros de interferencia seleccionan longitudes de onda específicas.</p>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 6: INTERFERENCIA ACÚSTICA ═══ -->
+          <div class="page" style="z-index:4">
+            <div class="page-front tex-content">
+              <div class="page-number">10</div>
+              <h3><i class="fas fa-volume-up" style="color:#ab80ff"></i> Interferencia de Ondas Sonoras</h3>
+              <p>Dos bocinas conectadas al mismo generador emiten ondas coherentes. Un oyente en el punto $P$ recibe ambas señales, con diferencia de camino $\Delta r = |r_1 - r_2|$.</p>
+              <div class="nb-divider">Máximo de sonido</div>
+              <div class="math-block">\[ \Delta r = n\lambda \quad \rightarrow \quad \text{Interferencia constructiva} \]</div>
+              <div class="nb-divider">Mínimo (silencio)</div>
+              <div class="math-block">\[ \Delta r = \left(n + \tfrac{1}{2}\right)\lambda \quad \rightarrow \quad \text{Cancelación} \]</div>
+              <p><strong>Ejemplo numérico:</strong> Si $f = 170\,\text{Hz}$ y $v_s = 340\,\text{m/s}$, entonces $\lambda = v/f = 2.0\,\text{m}$. Un oyente a $r_1 = 4.0\,\text{m}$ y $r_2 = 5.0\,\text{m}$ tiene $\Delta r = 1.0\,\text{m} = \lambda/2$. ¡Silencio total! (Destructiva)</p>
+              <div style="display:flex; justify-content:center; margin:12px 0;">
+                <img src="imagenes/sound_waves_3d.png" style="width:100%; max-width:280px; border-radius:8px; border:2px solid #ab80ff; box-shadow:0 0 15px rgba(171,128,255,0.2);" alt="Ondas Sonoras 3D">
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.5)"><em>Estilo 3D: Ondas sonoras y patrones de presión</em></p>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">11</div>
+              <h3><i class="fas fa-headphones" style="color:#00f3ff"></i> Batimientos (Pulsaciones)</h3>
+              <p>Cuando dos ondas de frecuencias <strong>ligeramente diferentes</strong> ($f_1 \neq f_2$ pero $|f_1 - f_2| \ll f_1$) se superponen, se produce un fenómeno conocido como <strong>batimiento</strong>.</p>
+              <div class="math-block">\[ y = 2A\cos\!\left(2\pi \frac{f_1 - f_2}{2}t\right) \sin\!\left(2\pi \frac{f_1 + f_2}{2}t\right) \]</div>
+              <p>Se escucha una onda con frecuencia promedio $\bar{f} = (f_1+f_2)/2$ cuya amplitud oscila con la <strong>frecuencia de batimiento</strong>:</p>
+              <div class="math-block boxed-eq">\[ f_{\text{bat}} = |f_1 - f_2| \]</div>
+              <div class="nb-tip">
+                <span class="tip-icon">🎵</span>
+                <span>Los afinadores de piano escuchan batimientos: si dos cuerdas producen 440 Hz y 442 Hz, oyen 2 pulsaciones/segundo. Al igualar frecuencias, ¡las pulsaciones desaparecen!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 7: TABLA DE FÓRMULAS ═══ -->
+          <div class="page" style="z-index:3">
+            <div class="page-front tex-content">
+              <div class="page-number">12</div>
+              <h3><i class="fas fa-table" style="color:#ffab40"></i> Tabla Resumen de Fórmulas</h3>
+              <table class="formula-table" style="width:100%; border-collapse:collapse; font-size:0.85rem; margin-top:10px;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--neon-blue);">
+                    <th style="text-align:left;padding:6px;color:var(--neon-blue)">Concepto</th>
+                    <th style="text-align:left;padding:6px;color:var(--neon-blue)">Fórmula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Superposición</td>
+                    <td style="padding:6px">$y_R = y_1 + y_2$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Amplitud resultante</td>
+                    <td style="padding:6px">$A_R = 2A\cos(\phi/2)$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Constructiva</td>
+                    <td style="padding:6px">$\Delta x = n\lambda$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Destructiva</td>
+                    <td style="padding:6px">$\Delta x = (n+\frac{1}{2})\lambda$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Young: Máximos</td>
+                    <td style="padding:6px">$y_m = m\lambda L/d$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Young: Interfranja</td>
+                    <td style="padding:6px">$\Delta y = \lambda L/d$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Película delgada</td>
+                    <td style="padding:6px">$2nt = (m+\frac{1}{2})\lambda$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Anillos de Newton</td>
+                    <td style="padding:6px">$r_m = \sqrt{m\lambda R}$</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px">Batimientos</td>
+                    <td style="padding:6px">$f_{\text{bat}} = |f_1 - f_2|$</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="page-back tex-content" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+              <div class="page-number">13</div>
+              <div style="font-size:4rem; color:var(--neon-blue); margin-bottom:15px;"><i class="fas fa-check-circle"></i></div>
+              <h3 style="margin-bottom:10px;">Fin del Cuaderno de Interferencia</h3>
+              <p style="color:rgba(255,255,255,0.6); max-width:300px;">Has completado el estudio de los principios de interferencia ondulatoria. ¡Explora las animaciones interactivas para consolidar tu aprendizaje!</p>
+              <div style="display:flex; justify-content:center; margin:15px 0;">
+                <img src="imagenes/waves_vintage.png" style="width:100%; max-width:250px; border-radius:8px; border:2px solid var(--neon-blue); box-shadow:0 0 15px rgba(0,243,255,0.2);" alt="Ondas Vintage">
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.5)"><em>Estilo vintage: Las ondas como arte clásico</em></p>
+            </div>
+          </div>
+
+        </div>
+        
+        <div class="book-toolbar">
+          <button class="tb-btn" onclick="BookCtrl.prev('nb1')"><i class="fas fa-chevron-left"></i></button>
+          <span class="page-indicator" id="page-ind-nb1">Pág 1</span>
+          <button class="tb-btn" onclick="BookCtrl.next('nb1')"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!--  VIEW 3: NOTEBOOK 2 — ONDAS ESTACIONARIAS (7 páginas)        -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <div id="view-nb2" class="view-panel notebook-view">
+      <div class="notebook-header">
+        <button class="btn btn-back" onclick="appState.goHome()"><i class="fas fa-arrow-left"></i> Volver</button>
+        <h2>Cuaderno: Ondas Estacionarias</h2>
+        <div class="book-actions"><button class="btn btn-icon" onclick="BookCtrl.fullscreen('nb2')" title="Pantalla completa"><i class="fas fa-expand"></i></button></div>
+      </div>
+
+      <div class="book-scene" id="scene-nb2">
+        <div class="spiral-spine" id="spine-nb2"></div>
+        <div class="book" id="book-nb2">
+          
+          <!-- ═══ HOJA 1: PORTADA + FORMACIÓN ═══ -->
+          <div class="page" style="z-index:9">
+            <div class="page-front" style="background: linear-gradient(135deg, #1a0f0f 0%, #33001a 50%, #440022 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+                <div style="font-size: 5rem; color: #ff0055; margin-bottom: 20px; text-shadow: 0 0 30px rgba(255,0,85,0.5);"><i class="fas fa-wave-square"></i></div>
+                <h1 style="color: #fff; font-size: 2.2rem; text-transform: uppercase; text-shadow: 0 0 15px #ff0055; letter-spacing: 3px;">Ondas<br>Estacionarias</h1>
+                <p style="color: #ff0055; letter-spacing: 2px; margin-top: 10px;">Cuerdas, Tubos y Resonancia</p>
+                <p style="color: rgba(255,255,255,0.5); margin-top: 20px; font-style: italic;">"Cuando una onda viajera se refleja, las dos ondas opuestas crean patrones que parecen vibrar en el sitio."</p>
+                <svg viewBox="0 0 100 20" style="width: 80%; margin-top: 30px; stroke: #ff0055; fill: transparent; stroke-width: 1;">
+                  <path d="M0,10 Q12.5,-5 25,10 T50,10 T75,10 T100,10" />
+                </svg>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">1</div>
+              <h3><i class="fas fa-compress-alt" style="color:var(--neon-green)"></i> Formación de Ondas Estacionarias</h3>
+              <p>Una <strong>onda estacionaria</strong> se forma por la superposición de dos ondas de igual amplitud, frecuencia y longitud de onda que viajan en <strong>direcciones opuestas</strong>:</p>
+              <div class="math-block">\[ y_1 = A\sin(kx - \omega t) \quad \text{(→ derecha)} \]</div>
+              <div class="math-block">\[ y_2 = A\sin(kx + \omega t) \quad \text{(← izquierda)} \]</div>
+              <p>Utilizando la identidad $\sin\alpha + \sin\beta$, la resultante se <strong>separa</strong> en una función puramente espacial multiplicada por una puramente temporal:</p>
+              <div class="math-block boxed-eq">\[ y_R(x,t) = [2A\sin(kx)]\cos(\omega t) \]</div>
+              <div class="nb-concept">
+                Característica fundamental: <strong>no hay propagación de energía neta</strong>. Cada punto del medio vibra con una amplitud fija $|2A\sin(kx)|$ que depende solo de su posición.
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 2: NODOS + GUITARRA ═══ -->
+          <div class="page" style="z-index:8">
+            <div class="page-front tex-content">
+              <div class="page-number">2</div>
+              <h3><i class="fas fa-map-marker-alt" style="color:#00f3ff"></i> Nodos y Antinodos</h3>
+              <p>El término $2A\sin(kx)$ define la <strong>envolvente</strong> de la onda estacionaria:</p>
+              <div class="nb-divider">Nodos (Puntos Inmóviles)</div>
+              <p>Posiciones donde $\sin(kx) = 0$, es decir, el medio <strong>nunca vibra</strong>:</p>
+              <div class="math-block boxed-eq">\[ x_{\text{nodo}} = n\frac{\lambda}{2} \quad (n=0,1,2\dots) \]</div>
+              <div class="nb-divider">Antinodos (Máxima Vibración)</div>
+              <p>Posiciones donde $|\sin(kx)| = 1$, la amplitud es <strong>máxima</strong> ($2A$):</p>
+              <div class="math-block boxed-eq">\[ x_{\text{antinodo}} = \left(n+\tfrac{1}{2}\right)\frac{\lambda}{2} \]</div>
+              <p>La distancia entre dos nodos consecutivos (o antinodos) es $\lambda/2$. La distancia entre un nodo y el antinodo más cercano es $\lambda/4$.</p>
+              <div style="display:flex; justify-content:center; margin:12px 0;">
+                <img src="imagenes/string_vibration.png" style="width:100%; max-width:280px; border-radius:8px; border:2px solid #ff0055; box-shadow:0 0 15px rgba(255,0,85,0.2);" alt="Vibración de Cuerda">
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.5)"><em>Estilo 3D: Cuerda vibrando en armónicos</em></p>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">3</div>
+              <h3><i class="fas fa-guitar" style="color:#ffab40"></i> La Guitarra: Armónicos</h3>
+              <p>En instrumentos de cuerda, ambos extremos están fijos (nodos forzados). Las <strong>condiciones de contorno</strong> exigen $y(0,t)=0$ e $y(L,t)=0$, lo que restringe las longitudes de onda posibles:</p>
+              <div class="math-block">\[ L = n\frac{\lambda_n}{2} \implies \lambda_n = \frac{2L}{n} \]</div>
+              <p>Combinando con $v = \lambda f$, obtenemos los <strong>modos normales</strong> o armónicos:</p>
+              <div class="math-block boxed-eq">\[ f_n = n \frac{v}{2L} = n f_1 \quad (n=1,2,3\dots) \]</div>
+              <p>Donde $f_1 = v/(2L)$ es el <strong>armónico fundamental</strong> (primer modo).</p>
+              <div class="nb-divider">Velocidad en la Cuerda</div>
+              <p>La velocidad de propagación depende de la tensión $T$ y la densidad lineal $\mu$ (masa/longitud):</p>
+              <div class="math-block boxed-eq">\[ v = \sqrt{\frac{T}{\mu}} \]</div>
+              <div class="nb-tip">
+                <span class="tip-icon">🎵</span>
+                <span>Al tensar más la cuerda (aumentar $T$), sube $v$ y por tanto $f_1$: ¡tono más agudo! Al pisar un traste (reducir $L$), también sube la frecuencia.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 3: TUBOS SONOROS ═══ -->
+          <div class="page" style="z-index:7">
+            <div class="page-front tex-content">
+              <div class="page-number">4</div>
+              <h3><i class="fas fa-drum-steelpan" style="color:var(--neon-blue)"></i> Ondas Acústicas en Tubos</h3>
+              <p>Los instrumentos de viento generan ondas estacionarias <strong>longitudinales</strong> (compresión y rarefacción del aire) dentro de tubos cilíndricos.</p>
+              <div class="nb-divider">Tubo Abierto en Ambos Extremos</div>
+              <p>Presenta <strong>antinodos de desplazamiento</strong> en ambos extremos. Todas las frecuencias armónicas están presentes:</p>
+              <div class="math-block boxed-eq">\[ f_n = n\frac{v_s}{2L} \quad (n = 1,2,3\dots) \]</div>
+              <p>Donde $v_s \approx 343\,\text{m/s}$ es la velocidad del sonido en aire a 20°C.</p>
+              <div style="display:flex; justify-content:center; margin:12px 0;">
+                <img src="imagenes/cuad_estacionarias1.png" style="width:100%; max-width:280px; border-radius:8px; border:2px solid #ff0055; box-shadow:0 0 15px rgba(255,0,85,0.2);" alt="Ondas en tubos">
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.5)"><em>Resonancia acústica en instrumentos de viento</em></p>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">5</div>
+              <h3><i class="fas fa-volume-up" style="color:#ff6b9d"></i> Tubo Cerrado en un Extremo</h3>
+              <p>El extremo cerrado obliga a un <strong>nodo de desplazamiento</strong> (la pared impide el movimiento del aire). El extremo abierto mantiene un antinodo. Solo aparecen <strong>armónicos impares</strong>:</p>
+              <div class="math-block boxed-eq">\[ f_m = m\frac{v_s}{4L} \quad (m = 1,3,5,7\dots) \]</div>
+              <p>Esto produce un timbre más "oscuro" comparado con un tubo abierto del mismo largo, pues faltan los armónicos pares.</p>
+              <div class="nb-divider">Comparación</div>
+              <table style="width:100%; border-collapse:collapse; font-size:0.85rem; margin-top:10px;">
+                <thead>
+                  <tr style="border-bottom:2px solid #ff0055;">
+                    <th style="text-align:left;padding:6px;color:#ff0055">Tubo</th>
+                    <th style="text-align:left;padding:6px;color:#ff0055">Frecuencia</th>
+                    <th style="text-align:left;padding:6px;color:#ff0055">Armónicos</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Abierto-Abierto</td>
+                    <td style="padding:6px">$nv_s/2L$</td>
+                    <td style="padding:6px">Todos (1,2,3...)</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px">Abierto-Cerrado</td>
+                    <td style="padding:6px">$mv_s/4L$</td>
+                    <td style="padding:6px">Impares (1,3,5...)</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="nb-tip">
+                <span class="tip-icon">💡</span>
+                <span>El clarinete es un tubo cerrado (boquilla sellada), por eso suena diferente a la flauta (tubo abierto). ¡Son las matemáticas del sonido!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 4: RESONANCIA ═══ -->
+          <div class="page" style="z-index:6">
+            <div class="page-front tex-content">
+              <div class="page-number">6</div>
+              <h3><i class="fas fa-chart-line" style="color:#ab80ff"></i> Resonancia Mecánica</h3>
+              <p>La <strong>resonancia</strong> ocurre cuando un sistema oscilante es excitado por una fuerza periódica cuya frecuencia $\omega$ coincide con la frecuencia natural $\omega_0$ del sistema.</p>
+              <div class="nb-divider">Oscilador Forzado con Amortiguamiento</div>
+              <p>La ecuación fundamental del oscilador forzado y amortiguado es:</p>
+              <div class="math-block">\[ m\ddot{x} + b\dot{x} + kx = F_0\cos(\omega t) \]</div>
+              <p>La solución estacionaria tiene amplitud:</p>
+              <div class="math-block boxed-eq">\[ A(\omega) = \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega^2)^2 + (b\omega/m)^2}} \]</div>
+              <p>La amplitud alcanza su <strong>pico máximo</strong> cuando $\omega \approx \omega_0$ (la frecuencia impulsora iguala a la natural).</p>
+              <div class="nb-divider">Factor de Calidad Q</div>
+              <p>Mide lo "afilado" del pico de resonancia. Mayor $Q$ = menor amortiguamiento = pico más alto y angosto:</p>
+              <div class="math-block">\[ Q = \frac{\omega_0}{\Delta\omega} = \frac{\omega_0 m}{b} \]</div>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">7</div>
+              <h3><i class="fas fa-exclamation-triangle" style="color:#ff6b9d"></i> Resonancia: Peligros y Aplicaciones</h3>
+              <p>La resonancia puede ser tan poderosa que destruya estructuras si no se controla:</p>
+              <div class="nb-divider">Ejemplos Históricos</div>
+              <p>• <strong>Puente de Tacoma Narrows (1940):</strong> El viento periódico excitó la frecuencia natural del puente, provocando oscilaciones crecientes hasta su colapso espectacular.<br>
+              • <strong>Copa de cristal rompiéndose:</strong> Un cantante sostiene la nota exacta de la frecuencia natural del cristal ($\sim$500-700 Hz) hasta que la amplitud supera el límite elástico.</p>
+              <div class="nb-divider">Sintonización y Circuitos LRC</div>
+              <p>En electromagnetismo y electrónica, la sintonización de radios analógicas depende de un circuito LC resonante. Al igual que el oscilador mecánico, la frecuencia de resonancia eléctrica ocurre en:</p>
+              <div class="math-block boxed-eq">\[ f_0 = \frac{1}{2\pi\sqrt{LC}} \]</div>
+              <p>Cambiando la capacitancia de un condensador variable, alteramos $f_0$ hasta igualar la onda electromagnética captada por la antena, donde la señal resultante se amplifica masivamente y puede convertirse en sonido.</p>
+              <div style="display:flex; justify-content:center; margin:12px 0;">
+                <img src="imagenes/cuad_estacionarias1.png" style="width:100%; max-width:240px; border-radius:8px; border:2px solid #ab80ff; box-shadow:0 0 15px rgba(171,128,255,0.2);" alt="Circuitos Resonantes y Armonicos">
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 5: FIGURAS DE CHLADNI + PLACAS 2D ═══ -->
+          <div class="page" style="z-index:5">
+            <div class="page-front tex-content">
+              <div class="page-number">8</div>
+              <h3><i class="fas fa-atom" style="color:#39ff14"></i> Figuras de Chladni</h3>
+              <p><strong>Ernst Chladni</strong> (1787) demostró los modos de vibración en placas 2D espolvoreando arena fina sobre una placa metálica frotada con un arco de violín.</p>
+              <p>La arena se desplaza hacia los <strong>nodos</strong> (líneas donde la placa no vibra), formando patrones geométricos espectaculares que dependen de la frecuencia aplicada.</p>
+              <div class="nb-divider">Ecuación de la Placa</div>
+              <p>Para una placa cuadrada de lado $a$, los modos de vibración satisfacen:</p>
+              <div class="math-block">\[ z(x,y) = \sin\!\left(\frac{n\pi x}{a}\right)\sin\!\left(\frac{m\pi y}{a}\right) - \sin\!\left(\frac{m\pi x}{a}\right)\sin\!\left(\frac{n\pi y}{a}\right) \]</div>
+              <p>Las líneas nodales ($z=0$) forman los intrincados patrones visibles. La elegancia de esta ecuación radica en la <strong>simetría cruzada</strong> entre $n$ y $m$.</p>
+              <div class="nb-tip">
+                <span class="tip-icon">🎨</span>
+                <span>¡Usa nuestra animación de Chladni! 8,000 partículas virtuales migran en tiempo real hacia los nodos al cambiar los modos $n$ y $m$.</span>
+              </div>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">9</div>
+              <h3><i class="fas fa-broadcast-tower" style="color:#00f3ff"></i> Ondas 2D y 3D</h3>
+              <p>Las ondas estacionarias no solo existen en cuerdas y tubos. En membranas circulares (como un tambor), los modos cumplen ecuaciones más complejas que involucran <strong>funciones de Bessel</strong>:</p>
+              <div class="math-block">\[ z(r,\theta) = J_m(k_{mn}r)\cos(m\theta) \]</div>
+              <p>Donde $J_m$ es la función de Bessel de orden $m$, y $k_{mn}$ es determinado por las condiciones de contorno ($z=0$ en el borde).</p>
+              <div class="nb-divider">Ondas en Cavidades 3D</div>
+              <p>En cavidades tridimensionales (como una habitación), las ondas estacionarias acústicas producen <strong>modos propios</strong> con frecuencias:</p>
+              <div class="math-block">\[ f_{lmn} = \frac{v}{2}\sqrt{\left(\frac{l}{L_x}\right)^2 + \left(\frac{m}{L_y}\right)^2 + \left(\frac{n}{L_z}\right)^2} \]</div>
+              <p>Esto explica por qué ciertas notas resuenan más en habitaciones específicas.</p>
+              <div style="display:flex; justify-content:center; margin:12px 0;">
+                <img src="imagenes/waves_vintage.png" style="width:100%; max-width:240px; border-radius:8px; border:2px solid #39ff14; box-shadow:0 0 15px rgba(57,255,20,0.2);" alt="Ondas Vintage">
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.5)"><em>Estilo vintage: Representación clásica de ondas</em></p>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 6: ENERGÍA + VELOCIDAD DE GRUPOS ═══ -->
+          <div class="page" style="z-index:4">
+            <div class="page-front tex-content">
+              <div class="page-number">10</div>
+              <h3><i class="fas fa-bolt" style="color:#ffab40"></i> Energía en Ondas Estacionarias</h3>
+              <p>Aunque una onda estacionaria no transporta energía neta, existe un <strong>intercambio periódico</strong> entre energía cinética y potencial:</p>
+              <div class="nb-divider">Energía Cinética</div>
+              <div class="math-block">\[ E_k = \frac{1}{2}\mu \left(\frac{\partial y}{\partial t}\right)^2 = \frac{1}{2}\mu [2A\sin(kx)]^2\omega^2\sin^2(\omega t) \]</div>
+              <p>Es máxima en los <strong>antinodos</strong> (donde $\sin(kx) = \pm1$) y cero en los nodos.</p>
+              <div class="nb-divider">Energía Potencial</div>
+              <div class="math-block">\[ E_p = \frac{1}{2}T \left(\frac{\partial y}{\partial x}\right)^2 = \frac{1}{2}T [2Ak\cos(kx)]^2\cos^2(\omega t) \]</div>
+              <p>Es máxima en los <strong>nodos</strong> (donde la curvatura es máxima). Las energías oscilan en contrafase: cuando $E_k$ es máxima, $E_p$ es mínima, y viceversa.</p>
+            </div>
+            <div class="page-back tex-content">
+              <div class="page-number">11</div>
+              <h3><i class="fas fa-tachometer-alt" style="color:#ab80ff"></i> Velocidad de Fase y de Grupo</h3>
+              <p>Al superponer ondas de frecuencias ligeramente diferentes, surgen dos velocidades:</p>
+              <div class="nb-divider">Velocidad de Fase</div>
+              <p>Velocidad a la que se mueve un punto de fase constante (una cresta):</p>
+              <div class="math-block boxed-eq">\[ v_f = \frac{\omega}{k} \]</div>
+              <div class="nb-divider">Velocidad de Grupo</div>
+              <p>Velocidad a la que se desplaza la <strong>envolvente</strong> (el "paquete" de energía):</p>
+              <div class="math-block boxed-eq">\[ v_g = \frac{d\omega}{dk} \]</div>
+              <p>En medios no dispersivos ($v$ independiente de $\lambda$): $v_f = v_g$.<br>
+              En medios dispersivos: $v_f \neq v_g$. Ejemplo: luz en un prisma (cada color viaja a velocidad distinta).</p>
+              <div class="nb-tip">
+                <span class="tip-icon">🌊</span>
+                <span>En ondas oceánicas profundas, la velocidad de grupo es la mitad de la velocidad de fase. ¡Las crestas parecen nacer por detrás del grupo, viajar hacia adelante y desaparecer al frente!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ HOJA 7: TABLA DE FÓRMULAS + FIN ═══ -->
+          <div class="page" style="z-index:3">
+            <div class="page-front tex-content">
+              <div class="page-number">12</div>
+              <h3><i class="fas fa-table" style="color:#ffab40"></i> Tabla Resumen — Estacionarias</h3>
+              <table style="width:100%; border-collapse:collapse; font-size:0.85rem; margin-top:10px;">
+                <thead>
+                  <tr style="border-bottom:2px solid #ff0055;">
+                    <th style="text-align:left;padding:6px;color:#ff0055">Concepto</th>
+                    <th style="text-align:left;padding:6px;color:#ff0055">Fórmula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Onda estacionaria</td>
+                    <td style="padding:6px">$y = 2A\sin(kx)\cos(\omega t)$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Posición de nodos</td>
+                    <td style="padding:6px">$x = n\lambda/2$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Cuerda fija (armónicos)</td>
+                    <td style="padding:6px">$f_n = nv/(2L)$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Velocidad en cuerda</td>
+                    <td style="padding:6px">$v = \sqrt{T/\mu}$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Tubo abierto</td>
+                    <td style="padding:6px">$f_n = nv_s/(2L)$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Tubo cerrado</td>
+                    <td style="padding:6px">$f_m = mv_s/(4L)$, $m$ impar</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Amplitud resonancia</td>
+                    <td style="padding:6px">$A = F_0/\sqrt{(\omega_0^2-\omega^2)^2+(b\omega/m)^2}$</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:6px">Vel. de fase</td>
+                    <td style="padding:6px">$v_f = \omega/k$</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px">Vel. de grupo</td>
+                    <td style="padding:6px">$v_g = d\omega/dk$</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="page-back tex-content" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+              <div class="page-number">13</div>
+              <div style="font-size:4rem; color:#ff0055; margin-bottom:15px;"><i class="fas fa-check-circle"></i></div>
+              <h3 style="margin-bottom:10px;">Fin del Cuaderno de Estacionarias</h3>
+              <p style="color:rgba(255,255,255,0.6); max-width:300px;">Has completado el estudio de ondas estacionarias, armónicos y resonancia. ¡Prueba las animaciones interactivas para sentir la física en acción!</p>
+              <div style="display:flex; justify-content:center; margin:15px 0;">
+                <img src="imagenes/sound_waves_3d.png" style="width:100%; max-width:250px; border-radius:8px; border:2px solid #ff0055; box-shadow:0 0 15px rgba(255,0,85,0.2);" alt="Ondas 3D">
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.5)"><em>Estilo tridimensional: Visualización de ondas sonoras</em></p>
+            </div>
+          </div>
+
+        </div>
+        
+        <div class="book-toolbar">
+          <button class="tb-btn" onclick="BookCtrl.prev('nb2')"><i class="fas fa-chevron-left"></i></button>
+          <span class="page-indicator" id="page-ind-nb2">Pág 1</span>
+          <button class="tb-btn" onclick="BookCtrl.next('nb2')"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ── VIEW 5: HTML ANIMATIONS IFRAME ── -->
+    <div id="view-iframe" class="view-panel" style="display:none; height:100vh; flex-direction:column;">
+      <div class="notebook-header" style="flex-shrink:0;">
+        <button class="btn btn-back" onclick="appState.goHome()"><i class="fas fa-arrow-left"></i> Volver</button>
+        <h2 id="iframe-title">Laboratorio Virtual</h2>
+      </div>
+      <div style="flex:1; position:relative; background:#000;">
+        <iframe id="fullscreen-iframe" src="" style="width:100%;height:100%;border:none;display:block;"></iframe>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js?v=2024"></script>
+  <script>
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('physics_theme', t);
+    // Notify iframes about theme change
+    try {
+      var iframe = document.getElementById('fullscreen-iframe');
+      if(iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage({type:'themeChange', theme: t}, '*');
+      }
+    } catch(e){}
+    // Also dispatch storage event for polling fallback
+    window.dispatchEvent(new Event('storage'));
+  }
+  
+  // Renderizar QRs en el inicio
+  function renderQrs() {
+      new QRCode(document.getElementById("qr-interferencia"), {
+      text: "https://youtu.be/PfL1mqi-uro",
+      width: 80, height: 80,
+      colorDark : "#00f3ff", colorLight : "#0E0E10",
+      correctLevel : QRCode.CorrectLevel.M
+    });
+    new QRCode(document.getElementById("qr-estacionarias"), {
+      text: "https://youtu.be/Opcentm_0RE",
+      width: 80, height: 80,
+      colorDark : "#ff0055", colorLight : "#0E0E10",
+      correctLevel : QRCode.CorrectLevel.M
+    });
+  }
+  window.addEventListener("load", renderQrs);
+
+  </script>
+
+  <!-- ═══ AI CHATBOT ═══ -->
+  <div class="chat-fab" id="chatFab" onclick="ChatBot.toggle()">
+    <i class="fas fa-comments" style="font-size:1.6rem;color:#fff"></i>
+    <div class="chat-fab-badge"><i class="fas fa-comment-dots"></i></div>
+    <div class="chat-fab-bubble">¡Hola! Soy tu asistente de Física</div>
+  </div>
+
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header" id="chatDragHandle">
+      <div class="chat-header-left">
+        <div id="chatAvatar" style="width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--neon-blue);flex-shrink:0"><img src="imagenes/ai_assistant.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+        <div>
+          <div class="chat-name" id="chatName">Asistente IA</div>
+          <div class="chat-status"><span class="status-dot"></span> En línea</div>
+        </div>
+      </div>
+      <div class="chat-header-right">
+        <button class="chat-btn" onclick="ChatBot.showSettings()" title="Configurar API Key"><i class="fas fa-key"></i></button>
+        <button class="chat-btn" onclick="ChatBot.showSelector()" title="Cambiar científico"><i class="fas fa-users"></i></button>
+        <button class="chat-btn" onclick="ChatBot.toggle()" title="Cerrar"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">¡Bienvenido! Selecciona un científico para iniciar la conversación. Haz clic en el ícono <i class="fas fa-users"></i> de arriba.</div>
+      </div>
+    </div>
+    <div class="chat-quick-actions" id="chatQuickActions">
+      <button class="chat-action-btn" onclick="ChatBot.quickAction('openNotebook',1)"><i class="fas fa-book"></i> Interferencia</button>
+      <button class="chat-action-btn" onclick="ChatBot.quickAction('openNotebook',2)"><i class="fas fa-book"></i> Estacionarias</button>
+      <button class="chat-action-btn" onclick="ChatBot.quickAction('goHome')"><i class="fas fa-home"></i> Inicio</button>
+    </div>
+    <div class="chat-input-area">
+      <button class="chat-media-btn" onclick="ChatBot.openCameraModal()" title="Cámara / Subir imagen"><i class="fas fa-camera"></i></button>
+      <button class="chat-media-btn" id="micBtn" onclick="ChatBot.toggleMic()" title="Micrófono"><i class="fas fa-microphone"></i></button>
+      <div id="imagePreviewArea" style="display:none;position:relative;width:50px;height:50px;margin-right:4px">
+        <img id="attachedImagePreview" style="width:50px;height:50px;object-fit:cover;border-radius:6px;border:2px solid var(--accent)" />
+        <button onclick="ChatBot.removeAttachedImage()" style="position:absolute;top:-6px;right:-6px;background:var(--accent);color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>
+      </div>
+      <input type="text" class="chat-input" id="chatInput" placeholder="Escribe tu pregunta de física..." onkeydown="if(event.key==='Enter')ChatBot.send()">
+      <button class="chat-send-btn" onclick="ChatBot.send()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <div class="scientist-overlay" id="scientistOverlay">
+    <div class="scientist-modal">
+      <h2><i class="fas fa-user-astronaut"></i> Elige tu mentor científico</h2>
+      <div class="scientist-grid">
+        <div class="scientist-card" onclick="ChatBot.selectScientist('newton')" style="--sci-color:#00f3ff">
+          <div class="sci-portrait-container"><div class="sci-ring"></div><img src="imagenes/isaac newton.png" class="sci-img" alt="Newton"></div>
+          <h3>Isaac Newton</h3><p>Mecánica</p>
+        </div>
+        <div class="scientist-card" onclick="ChatBot.selectScientist('hertz')" style="--sci-color:#39ff14">
+          <div class="sci-portrait-container"><div class="sci-ring"></div><img src="imagenes/Heinrich Hertz.png" class="sci-img" alt="Hertz"></div>
+          <h3>Heinrich Hertz</h3><p>Ondas</p>
+        </div>
+        <div class="scientist-card" onclick="ChatBot.selectScientist('einstein')" style="--sci-color:#ab80ff">
+          <div class="sci-portrait-container"><div class="sci-ring"></div><img src="imagenes/Albert Einstein.png" class="sci-img" alt="Einstein"></div>
+          <h3>Albert Einstein</h3><p>Física Moderna</p>
+        </div>
+        <div class="scientist-card" onclick="ChatBot.selectScientist('curie')" style="--sci-color:#ff6b9d">
+          <div class="sci-portrait-container"><div class="sci-ring"></div><img src="imagenes/Marie Curie.png" class="sci-img" alt="Curie"></div>
+          <h3>Marie Curie</h3><p>Radioactividad</p>
+        </div>
+      </div>
+      <button class="btn" style="margin-top:16px;width:100%;border-color:var(--border-medium)" onclick="ChatBot.hideSelector()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="cinematic-overlay" id="cinematicOverlay">
+    <div class="cinematic-content" id="cinematicContent">
+      <div class="cinematic-icon" id="cinematicIcon"></div>
+      <h1 id="cinematicName"></h1>
+      <p id="cinematicQuote"></p>
+    </div>
+  </div>
+
+  <div class="settings-overlay" id="settingsOverlay">
+    <div class="settings-modal">
+      <h3><i class="fas fa-key"></i> Configurar API Key</h3>
+      <select id="apiProvider" style="width:100%;padding:10px;margin-bottom:10px;border-radius:8px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid rgba(255,255,255,0.2);">
+        <option value="gemini" selected>Google Gemini</option>
+        <option value="openai">OpenAI</option>
+      </select>
+      <select id="apiModel" style="width:100%;padding:10px;margin-bottom:10px;border-radius:8px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid rgba(255,255,255,0.2);">
+        <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash</option>
+        <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+        <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+      </select>
+      <input type="password" id="apiKeyInput" placeholder="Clave de API..." style="width:100%;padding:10px;margin-bottom:16px;border-radius:8px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid rgba(255,255,255,0.2);">
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-primary" style="flex:1" onclick="ChatBot.saveApiKey()">Guardar</button>
+        <button class="btn" style="flex:1;" onclick="ChatBot.hideSettings()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cameraModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:999999;align-items:center;justify-content:center;">
+    <div style="background:#111;border-radius:16px;padding:24px;text-align:center;max-width:450px;width:90%;">
+      <h3 style="color:#fff;margin-bottom:16px">Capturar / Subir Imagen</h3>
+      <video id="cameraStream" style="width:100%;border-radius:8px;margin-bottom:12px;display:none" autoplay playsinline></video>
+      <canvas id="cameraCanvas" style="display:none"></canvas>
+      <img id="cameraPreview" style="width:100%;border-radius:8px;margin-bottom:12px;display:none" />
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" id="btnStartCam" onclick="ChatBot.startCamera()">Tomar Foto</button>
+        <button class="btn btn-primary" id="btnCapture" onclick="ChatBot.capturePhoto()" style="display:none">Capturar</button>
+        <label class="btn btn-primary" style="cursor:pointer">Subir <input type="file" accept="image/*" onchange="ChatBot.handleImageUpload(event)" style="display:none"></label>
+        <button class="btn btn-primary" id="btnUseImage" onclick="ChatBot.useImage()" style="display:none;background:#39ff14;color:#000">Usar imagen</button>
+      </div>
+      <button class="btn" onclick="ChatBot.closeCameraModal()" style="margin-top:12px;border:none">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- ═══ SPLASH SCREEN (Animated Canvas) ═══ -->
+  <div id="splashScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:99999;background:#0a0e1a;overflow:hidden;transition:opacity 0.8s ease, transform 0.8s ease;">
+    <!-- Canvas for physics animation -->
+    <canvas id="splashCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;"></canvas>
+
+    <!-- Overlay content -->
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:20px;max-width:100%;overflow:hidden;">
+      
+      <!-- Title -->
+      <h1 style="font-family:'Outfit',sans-serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:900;background:linear-gradient(135deg,#00f3ff,#ff0055,#ab80ff,#39ff14);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:splashGrad 4s ease infinite;margin-bottom:8px;letter-spacing:2px;text-shadow:none;">
+        FÍSICA III
+      </h1>
+      <p style="font-family:'Inter',sans-serif;font-size:clamp(0.9rem,2vw,1.3rem);color:rgba(255,255,255,0.6);letter-spacing:6px;text-transform:uppercase;margin-bottom:30px;">Interferencia & Ondas Estacionarias</p>
+
+      <!-- Authors -->
+      <div style="display:flex;gap:30px;margin-bottom:35px;flex-wrap:wrap;justify-content:center;">
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:50px;padding:8px 20px;backdrop-filter:blur(6px);">
+          <i class="fas fa-user-graduate" style="color:#00f3ff;font-size:1rem;"></i>
+          <span style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.8);font-size:0.9rem;">Harold Ordoñez</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:50px;padding:8px 20px;backdrop-filter:blur(6px);">
+          <i class="fas fa-user-graduate" style="color:#ff0055;font-size:1rem;"></i>
+          <span style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.8);font-size:0.9rem;">Steven David</span>
+        </div>
+      </div>
+
+      <!-- Topics grid -->
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:700px;margin-bottom:clamp(20px,5vh,50px);">
+        <span class="splash-topic" style="--delay:0s;">Interferencia</span>
+        <span class="splash-topic" style="--delay:0.3s;">Ondas Estacionarias</span>
+        <span class="splash-topic" style="--delay:0.6s;">Superposición</span>
+        <span class="splash-topic" style="--delay:0.9s;">Young</span>
+        <span class="splash-topic" style="--delay:1.2s;">Resonancia</span>
+        <span class="splash-topic" style="--delay:1.5s;">Chladni</span>
+        <span class="splash-topic" style="--delay:1.8s;">Batimientos</span>
+      </div>
+
+      <!-- COMENZAR button -->
+      <button id="btnComenzar" onclick="dismissSplash()" style="font-family:'Outfit',sans-serif;font-size:clamp(0.9rem,2.5vw,1.2rem);font-weight:700;padding:clamp(10px,2vh,16px) clamp(30px,8vw,60px);background:linear-gradient(135deg,#00f3ff,#ff0055);color:#0a0e1a;border:none;border-radius:50px;cursor:pointer;letter-spacing:3px;text-transform:uppercase;box-shadow:0 0 30px rgba(0,243,255,0.4),0 0 60px rgba(255,0,85,0.2);transition:transform 0.3s ease,box-shadow 0.3s ease;animation:splashPulseBtn 2s ease-in-out infinite;">
+        <i class="fas fa-play" style="margin-right:10px;"></i>COMENZAR
+      </button>
+    </div>
+  </div>
+
+  <style>
+    @keyframes splashGrad {
+      0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
+    }
+    @keyframes splashPulseBtn {
+      0%,100%{transform:scale(1);box-shadow:0 0 30px rgba(0,243,255,0.4),0 0 60px rgba(255,0,85,0.2);}
+      50%{transform:scale(1.05);box-shadow:0 0 50px rgba(0,243,255,0.6),0 0 90px rgba(255,0,85,0.3);}
+    }
+    @keyframes splashTopicIn {
+      0%{opacity:0;transform:translateY(15px);}
+      100%{opacity:1;transform:translateY(0);}
+    }
+    .splash-topic {
+      font-family:'Inter',sans-serif;font-size:0.8rem;color:rgba(255,255,255,0.7);
+      padding:8px 18px;border-radius:30px;
+      background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(4px);
+      animation:splashTopicIn 0.6s ease forwards;
+      animation-delay:var(--delay);
+      opacity:0;
+    }
+    #btnComenzar:hover {
+      transform: scale(1.1) !important;
+      box-shadow: 0 0 60px rgba(0,243,255,0.8),0 0 120px rgba(255,0,85,0.4) !important;
+    }
+  </style>
+
+  <script>
+  // ═══ SPLASH SCREEN CANVAS ANIMATION ═══
+  (function() {
+    const canvas = document.getElementById('splashCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, dpr, animId;
+    let t = 0;
+
+    function resize() {
+      dpr = window.devicePixelRatio || 1;
+      W = canvas.width = window.innerWidth * dpr;
+      H = canvas.height = window.innerHeight * dpr;
+      ctx.scale(dpr, dpr);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Particles
+    const particles = [];
+    for (let i = 0; i < 80; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2 + 0.5,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        alpha: Math.random() * 0.4 + 0.1,
+        hue: Math.random() > 0.5 ? 190 : 340 // Cyan or magenta hues
+      });
+    }
+
+    function drawParticles() {
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = window.innerWidth;
+        if (p.x > window.innerWidth) p.x = 0;
+        if (p.y < 0) p.y = window.innerHeight;
+        if (p.y > window.innerHeight) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 80%, 70%, ${p.alpha})`;
+        ctx.fill();
+      });
+    }
+
+    // Standing wave (top) — ondas estacionarias
+    function drawStandingWave() {
+      const waveY = window.innerHeight * 0.12;
+      const amp = 35;
+      const L = window.innerWidth;
+      const k = Math.PI * 4 / L;
+
+      ctx.beginPath();
+      for (let px = 0; px < L; px += 2) {
+        const y = waveY + amp * Math.sin(k * px) * Math.cos(t * 3);
+        if (px === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+      }
+      ctx.strokeStyle = 'rgba(255, 0, 85, 0.8)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Envelopes
+      ctx.beginPath();
+      for (let px = 0; px < L; px += 2) {
+        const y = waveY + amp * Math.sin(k * px);
+        if (px === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+      }
+      ctx.strokeStyle = 'rgba(255, 0, 85, 0.15)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let px = 0; px < L; px += 2) {
+        const y = waveY - amp * Math.sin(k * px);
+        if (px === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+      }
+      ctx.stroke();
+
+      // Node markers
+      for (let i = 0; i <= 4; i++) {
+        const nx = (i * L) / 4;
+        ctx.beginPath();
+        ctx.arc(nx, waveY, 4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,0,85,0.6)';
+        ctx.fill();
+      }
+    }
+
+    // 2D Wave Interference (left side) — interferencia de dos fuentes
+    function drawInterference() {
+      const cx1 = window.innerWidth * 0.15;
+      const cy1 = window.innerHeight * 0.38;
+      const cx2 = cx1 + 70;
+      const cy2 = cy1;
+      const maxR = 170;
+      const w = 4;
+      const k = 0.2;
+
+      ctx.lineWidth = 1.5;
+      for (let r = 0; r < maxR; r += 5) {
+        let phase = k * r - t * w;
+        let amp = Math.cos(phase);
+        if (amp > 0) {
+          ctx.beginPath();
+          ctx.arc(cx1, cy1, r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(0, 243, 255, ${amp * (1 - r/maxR) * 0.5})`;
+          ctx.stroke();
+        }
+
+        phase = k * r - t * w;
+        amp = Math.cos(phase);
+        if (amp > 0) {
+          ctx.beginPath();
+          ctx.arc(cx2, cy2, r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 0, 85, ${amp * (1 - r/maxR) * 0.5})`;
+          ctx.stroke();
+        }
+      }
+      // Sources
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = '#00f3ff';
+      ctx.beginPath(); ctx.arc(cx1, cy1, 4, 0, Math.PI*2); ctx.fillStyle='#00f3ff'; ctx.fill();
+      ctx.shadowColor = '#ff0055';
+      ctx.beginPath(); ctx.arc(cx2, cy2, 4, 0, Math.PI*2); ctx.fillStyle='#ff0055'; ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    // Guitar string harmonics (right side)
+    function drawGuitarString() {
+      const cx = window.innerWidth * 0.82;
+      const cy = window.innerHeight * 0.35;
+      const length = 200;
+      const modes = [1, 2, 3]; // Fundamental, 2nd, 3rd harmonic
+      const colors = ['rgba(171,128,255,0.6)', 'rgba(57,255,20,0.4)', 'rgba(255,171,64,0.3)'];
+
+      modes.forEach((n, idx) => {
+        const amp = 25 / n;
+        ctx.beginPath();
+        for (let px = 0; px <= length; px += 2) {
+          const x = cx - length/2 + px;
+          const y = cy + (idx * 50) + amp * Math.sin(n * Math.PI * px / length) * Math.cos(t * (2 + n));
+          if (px === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = colors[idx];
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Fixed endpoints
+        ctx.beginPath();
+        ctx.arc(cx - length/2, cy + (idx * 50), 3, 0, Math.PI*2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx + length/2, cy + (idx * 50), 3, 0, Math.PI*2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+      });
+
+      // Labels
+      ctx.font = '10px Inter, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx.fillText('n=1', cx + length/2 + 8, cy + 4);
+      ctx.fillText('n=2', cx + length/2 + 8, cy + 54);
+      ctx.fillText('n=3', cx + length/2 + 8, cy + 104);
+    }
+
+    // Wave across the bottom — onda viajera
+    function drawWave() {
+      const waveY = window.innerHeight * 0.85;
+      const amp = 25;
+      const freq = 0.015;
+
+      // Main wave (cyan)
+      ctx.beginPath();
+      for (let px = 0; px < window.innerWidth; px += 2) {
+        const y = waveY + amp * Math.sin(freq * px * 2 * Math.PI + t * 2.2);
+        if (px === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+      }
+      ctx.strokeStyle = 'rgba(0, 243, 255, 0.5)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Second wave (magenta, shifted)
+      ctx.beginPath();
+      for (let px = 0; px < window.innerWidth; px += 2) {
+        const y = waveY + amp * 0.7 * Math.sin(freq * px * 2 * Math.PI + t * 2.2 + 1.5);
+        if (px === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+      }
+      ctx.strokeStyle = 'rgba(255, 0, 85, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Superposition result (white, brighter)
+      ctx.beginPath();
+      for (let px = 0; px < window.innerWidth; px += 2) {
+        const y1 = amp * Math.sin(freq * px * 2 * Math.PI + t * 2.2);
+        const y2 = amp * 0.7 * Math.sin(freq * px * 2 * Math.PI + t * 2.2 + 1.5);
+        const y = waveY + y1 + y2;
+        if (px === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+      }
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Moving dot on main wave
+      const dotX = ((t * 60) % window.innerWidth);
+      const dotY = waveY + amp * Math.sin(freq * dotX * 2 * Math.PI + t * 2.2);
+      ctx.shadowBlur = 18;
+      ctx.shadowColor = '#00f3ff';
+      ctx.beginPath();
+      ctx.arc(dotX, dotY, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    // Grid
+    function drawGrid() {
+      const step = 60;
+      ctx.strokeStyle = 'rgba(255,255,255,0.015)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < window.innerWidth; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, window.innerHeight); ctx.stroke();
+      }
+      for (let y = 0; y < window.innerHeight; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(window.innerWidth, y); ctx.stroke();
+      }
+    }
+
+    function loop() {
+      const splash = document.getElementById('splashScreen');
+      if (!splash || splash.style.display === 'none') return;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+      drawGrid();
+      drawParticles();
+      drawStandingWave();
+      drawInterference();
+      drawGuitarString();
+      drawWave();
+
+      t += 0.016;
+      animId = requestAnimationFrame(loop);
+    }
+
+    loop();
+
+    window.dismissSplash = function() {
+      const splash = document.getElementById('splashScreen');
+      splash.style.opacity = '0';
+      splash.style.transform = 'scale(1.05)';
+      setTimeout(() => {
+        splash.style.display = 'none';
+        cancelAnimationFrame(animId);
+      }, 800);
+    };
+  })();
+  </script>
+</body>
+</html>

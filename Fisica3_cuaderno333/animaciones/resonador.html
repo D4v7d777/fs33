@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resonancia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #ff0055; --bg: #0a0a0c; --glass: rgba(255,0,85,0.1); }
+        body { margin: 0; padding: 0; background-color: var(--bg); font-family: 'Outfit', sans-serif; color: #fff; overflow: hidden; transition: background 0.5s; }
+        #canvas-container { position: relative; width: 100vw; height: 100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+        canvas { background: transparent; border-radius: 12px; box-shadow: 0 0 50px var(--glass); border: 1px solid rgba(255,255,255,0.05); }
+        .controls { position: absolute; bottom: 40px; background: rgba(0,0,0,0.6); padding: 25px; border-radius: 20px; display: flex; gap: 40px; align-items:center; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .control-group { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        input[type=range] { accent-color: var(--accent); width: 180px; cursor:pointer; }
+        .label { font-size: 0.85rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+        .val { font-size: 1.4rem; font-weight: bold; color: var(--accent); text-shadow: 0 0 15px var(--accent); }
+        h2 { position: absolute; top: 30px; left: 40px; color: var(--accent); margin:0; text-transform: uppercase; letter-spacing: 3px; font-size: 1.8rem; text-shadow: 0 0 20px var(--glass); }
+        .bg-grid { position:absolute; top:0; left:0; width:100%; height:100%; background-image: radial-gradient(var(--glass) 2px, transparent 2px); background-size: 40px 40px; z-index:-1; opacity: 0.3; }
+        .info { position: absolute; top: 80px; left: 40px; width: 350px; background: rgba(0,0,0,0.5); padding: 20px; border-radius: 12px; border-left: 4px solid var(--accent); backdrop-filter: blur(10px); line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div id="canvas-container">
+        <h2>Resonancia y Amplitud</h2>
+        <div class="info">
+            La resonancia ocurre cuando la frecuencia impulsora externa $\omega$ iguala la frecuencia natural del sistema $\omega_0$.
+            <span style="display:block; margin-top:10px; color:var(--accent); font-family:monospace; font-size:1.1rem">Amplitud máxima en ω ≈ ω₀</span>
+        </div>
+        <canvas id="simCanvas" width="800" height="450"></canvas>
+        <div class="controls">
+            <div class="control-group">
+                <span class="label">Amortiguamiento (γ)</span>
+                <input type="range" id="b" min="0.05" max="0.5" value="0.15" step="0.01">
+                <span class="val" id="bVal">Bajo</span>
+            </div>
+            <div class="control-group">
+                <span class="label">Frecuencia Impulsora (ω)</span>
+                <input type="range" id="w" min="0" max="2" value="1" step="0.02">
+                <span class="val" id="wVal">ω = 1.0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themeColors = {
+            'dark': { acc: '#00f3ff', bg: '#0E0E10' },
+            'light': { acc: '#ff0055', bg: '#f0f0f0' },
+            'forest': { acc: '#39ff14', bg: '#1B2D1A' },
+            'neon': { acc: '#ff0055', bg: '#000000' },
+            'ocean': { acc: '#00b7ff', bg: '#001B3A' },
+            'sunset': { acc: '#ff6b00', bg: '#2D1005' },
+            'aurora': { acc: '#16ffbd', bg: '#002920' }
+        };
+        let cAcc = '#ff0055';
+        function updateTheme() {
+            try {
+                const pTheme = window.parent.document.documentElement.getAttribute('data-theme') || 'neon';
+                const cols = themeColors[pTheme] || themeColors['neon'];
+                cAcc = cols.acc;
+                document.documentElement.style.setProperty('--accent', cols.acc);
+                document.documentElement.style.setProperty('--bg', cols.bg);
+                document.documentElement.style.setProperty('--glass', cols.acc + '33');
+            } catch(e){}
+        }
+        window.addEventListener('storage', updateTheme);
+        window.addEventListener('message', function(e) {
+            if(e.data && e.data.type === 'themeChange') {
+                var cols = themeColors[e.data.theme] || themeColors['dark'];
+                cAcc = cols.acc;
+                document.documentElement.style.setProperty('--accent', cols.acc);
+                document.documentElement.style.setProperty('--bg', cols.bg);
+                document.documentElement.style.setProperty('--glass', cols.acc + '33');
+            }
+        });
+        setInterval(updateTheme, 1000);
+        updateTheme();
+
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        const bSlider = document.getElementById('b');
+        const wSlider = document.getElementById('w');
+        const bVal = document.getElementById('bVal');
+        const wVal = document.getElementById('wVal');
+
+        let b = parseFloat(bSlider.value);
+        let w = parseFloat(wSlider.value);
+        let w0 = 1.0; 
+        let time = 0;
+
+        bSlider.addEventListener('input', (e) => { 
+            b = parseFloat(e.target.value); 
+            bVal.innerText = b < 0.15 ? 'Bajo' : (b > 0.35 ? 'Alto' : 'Medio');
+        });
+        wSlider.addEventListener('input', (e) => { 
+            w = parseFloat(e.target.value); 
+            wVal.innerText = "ω = " + w.toFixed(2); 
+        });
+
+        // Curva teórica
+        function getAmplitude(wd, gamma) {
+            let num = 1;
+            let den = Math.sqrt(Math.pow((w0*w0 - wd*wd), 2) + Math.pow((gamma*w0*wd), 2));
+            return num / den;
+        }
+
+        function drawGraph() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+
+            // Ejes
+            ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(50, 400); ctx.lineTo(750, 400); // X
+            ctx.moveTo(50, 400); ctx.lineTo(50, 30);   // Y
+            ctx.stroke();
+
+            // Labels
+            ctx.fillStyle = '#aaa';
+            ctx.font = '12px Outfit';
+            ctx.fillText('Amplitud A(ω)', 60, 40);
+            ctx.fillText('Frecuencia impulsora ω', 600, 390);
+
+            // Trazar curva
+            ctx.beginPath();
+            ctx.strokeStyle = cAcc;
+            ctx.lineWidth = 4;
+            ctx.shadowBlur = 15; ctx.shadowColor = cAcc;
+            let peakA = 0;
+            let first = true;
+
+            for(let x=0; x<=650; x++) {
+                let wd = (x / 650) * 2; // wd va de 0 a 2
+                let A = getAmplitude(wd, b);
+                if (A > peakA) peakA = A;
+
+                // Mapear al canvas
+                let cx = 50 + x;
+                let cy = 400 - (A * 25); 
+                
+                if(first) { ctx.moveTo(cx, cy); first = false;}
+                else ctx.lineTo(cx, cy);
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            // Trazar marcador en W actual
+            let A_curr = getAmplitude(w, b);
+            let cx_curr = 50 + (w/2)*650;
+            let cy_curr = 400 - (A_curr * 25);
+
+            ctx.strokeStyle = '#fff';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(cx_curr, 400);
+            ctx.lineTo(cx_curr, cy_curr);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(cx_curr, cy_curr, 8, 0, Math.PI*2); ctx.fill();
+
+            // Mini animación del oscilador al lado derecho (Opcional visual)
+            let base_y = 200;
+            let osc_y = base_y + A_curr * 15 * Math.sin(time * w * 1.5);
+            
+            // Soporte
+            ctx.fillStyle = '#555';
+            ctx.fillRect(720, 50, 40, 10);
+            
+            // Resorte
+            ctx.strokeStyle = cAcc; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(740, 60);
+            for(let i=0; i<10; i++) {
+                ctx.lineTo(i%2===0 ? 730 : 750, 60 + ((osc_y - 60)/10)*i);
+            }
+            ctx.lineTo(740, osc_y); ctx.stroke();
+            
+            // Masa
+            ctx.fillStyle = '#fff';
+            ctx.shadowBlur = 10; ctx.shadowColor = '#fff';
+            ctx.beginPath(); ctx.arc(740, osc_y + 15, 15, 0, Math.PI*2); ctx.fill();
+            ctx.shadowBlur = 0;
+
+            time += 0.05;
+            requestAnimationFrame(drawGraph);
+        }
+        drawGraph();
+    </script>
+</body>
+</html>

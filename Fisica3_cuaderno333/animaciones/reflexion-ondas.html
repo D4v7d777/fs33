@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reflexión de Ondas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #00f3ff; --bg: #0a0a0c; --glass: rgba(0,243,255,0.1); }
+        body { margin: 0; padding: 0; background-color: var(--bg); font-family: 'Outfit', sans-serif; color: #fff; overflow: hidden; transition: background 0.5s; }
+        #canvas-container { position: relative; width: 100vw; height: 100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+        canvas { background: transparent; border-radius: 12px; box-shadow: 0 0 50px var(--glass); border: 1px solid rgba(255,255,255,0.05); }
+        .controls { position: absolute; bottom: 40px; background: rgba(0,0,0,0.6); padding: 25px; border-radius: 20px; display: flex; gap: 30px; align-items:center; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        select { padding: 12px 20px; background: rgba(255,255,255,0.05); color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; font-family: inherit; font-size: 1rem; cursor: pointer; text-transform: uppercase; font-weight: 500; transition: all 0.3s;}
+        select:hover { background: var(--glass); }
+        select option { background: #111; color: #fff;}
+        button { padding: 12px 25px; background: var(--accent); color: #000; border: none; border-radius: 8px; font-family: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; text-transform: uppercase; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 0 15px var(--accent); }
+        button:hover { transform: scale(1.05); box-shadow: 0 0 25px var(--accent); }
+        h2 { position: absolute; top: 30px; left: 40px; color: var(--accent); margin:0; text-transform: uppercase; letter-spacing: 3px; font-size: 1.8rem; text-shadow: 0 0 20px var(--glass); }
+        .bg-grid { position:absolute; top:0; left:0; width:100%; height:100%; background-image: radial-gradient(var(--glass) 1px, transparent 1px); background-size: 20px 20px; z-index:-1; opacity: 0.5; }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div id="canvas-container">
+        <h2>Reflexión en Frontera</h2>
+        <canvas id="simCanvas" width="900" height="400"></canvas>
+        <div class="controls">
+            <select id="boundaryType">
+                <option value="fijo">Extremo Fijo (Inversión de Fase)</option>
+                <option value="libre">Extremo Libre (Sin Inversión)</option>
+            </select>
+            <button onclick="sendPulse()">Disparar Pulso</button>
+        </div>
+    </div>
+
+    <script>
+        const themeColors = {
+            'dark': { acc: '#00f3ff', bg: '#0E0E10' },
+            'light': { acc: '#0055ff', bg: '#f0f0f0' },
+            'forest': { acc: '#39ff14', bg: '#1B2D1A' },
+            'neon': { acc: '#ff0055', bg: '#000000' },
+            'ocean': { acc: '#00b7ff', bg: '#001B3A' },
+            'sunset': { acc: '#ff6b00', bg: '#2D1005' },
+            'aurora': { acc: '#16ffbd', bg: '#002920' }
+        };
+        let cAcc = '#00f3ff';
+        function updateTheme() {
+            try {
+                const pTheme = window.parent.document.documentElement.getAttribute('data-theme') || 'dark';
+                const cols = themeColors[pTheme] || themeColors['dark'];
+                cAcc = cols.acc;
+                document.documentElement.style.setProperty('--accent', cols.acc);
+                document.documentElement.style.setProperty('--bg', cols.bg);
+                document.documentElement.style.setProperty('--glass', cols.acc + '33');
+            } catch(e){}
+        }
+        window.addEventListener('storage', updateTheme);
+        window.addEventListener('message', function(e) {
+            if(e.data && e.data.type === 'themeChange') {
+                var cols = themeColors[e.data.theme] || themeColors['dark'];
+                cAcc = cols.acc;
+                document.documentElement.style.setProperty('--accent', cols.acc);
+                document.documentElement.style.setProperty('--bg', cols.bg);
+                document.documentElement.style.setProperty('--glass', cols.acc + '33');
+            }
+        });
+        setInterval(updateTheme, 1000);
+        updateTheme();
+
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        const boundSel = document.getElementById('boundaryType');
+
+        let L = canvas.width - 150; 
+        let yOffset = canvas.height / 2;
+        let pulses = []; // {x, v, A, sigma, colorFactor}
+        
+        window.sendPulse = function() {
+            // Un color factor para que decaiga o vibre
+            pulses.push({x: -100, v: 8, A: 80, sigma: 40, cf: 1});
+        };
+
+        function drawWave() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+
+            // Cable Base Line
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(0, yOffset); ctx.lineTo(canvas.width, yOffset); ctx.stroke();
+
+            // Muro / Soporte
+            if (boundSel.value === 'fijo') {
+                ctx.fillStyle = cAcc;
+                ctx.shadowBlur = 20; ctx.shadowColor = cAcc;
+                ctx.fillRect(L, yOffset - 80, 15, 160);
+                ctx.shadowBlur = 0;
+            } else {
+                ctx.fillStyle = '#333';
+                ctx.fillRect(L+15, yOffset - 120, 10, 240);
+                // Polea invisible
+                ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.arc(L, yOffset, 15, 0, Math.PI*2); ctx.stroke();
+            }
+
+            ctx.beginPath();
+            ctx.strokeStyle = cAcc;
+            ctx.lineWidth = 5;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = cAcc;
+            
+            // Reflejar pulsos
+            for(let i=0; i<pulses.length; i++) {
+                pulses[i].x += pulses[i].v;
+                if(pulses[i].x > L && pulses[i].v > 0) {
+                    if (boundSel.value === 'fijo') pulses[i].A *= -0.9; // Invert phase and lose energy
+                    else pulses[i].A *= 0.9; // Lose energy
+                    pulses[i].v *= -1; 
+                    pulses[i].x = L - (pulses[i].x - L); 
+                }
+            }
+
+            for(let x=0; x<=L; x++) {
+                let y = 0;
+                for(let i=0; i<pulses.length; i++) {
+                    let dx = x - pulses[i].x;
+                    y += pulses[i].A * Math.exp(-(dx*dx)/(2*pulses[i].sigma*pulses[i].sigma));
+                }
+
+                if(x===0) ctx.moveTo(x, yOffset - y);
+                else ctx.lineTo(x, yOffset - y);
+            }
+            
+            if (boundSel.value === 'libre') { 
+               // argolla deslizante
+               let aro_y = yOffset;
+               for(let i=0; i<pulses.length; i++) {
+                    let dx = L - pulses[i].x;
+                    aro_y -= pulses[i].A * Math.exp(-(dx*dx)/(2*pulses[i].sigma*pulses[i].sigma));
+               }
+               ctx.fillStyle = cAcc;
+               ctx.beginPath(); ctx.arc(L, aro_y, 12, 0, Math.PI*2); ctx.fill(); 
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            // Borrar pulsos pasados (-500)
+            pulses = pulses.filter(p => p.x > -500);
+
+            requestAnimationFrame(drawWave);
+        }
+        drawWave();
+    </script>
+</body>
+</html>

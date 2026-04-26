@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Figuras de Chladni</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #ff0055; --bg: #0a0a0c; --glass: rgba(255,0,85,0.1); }
+        body { margin: 0; padding: 0; background-color: var(--bg); font-family: 'Outfit', sans-serif; color: #fff; overflow: hidden; transition: background 0.5s; }
+        #canvas-container { position: relative; width: 100vw; height: 100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+        canvas { background: transparent; border-radius: 12px; box-shadow: 0 0 50px var(--glass); cursor: pointer; transition: transform 0.3s;}
+        canvas:active { transform: scale(0.98); }
+        .controls { position: absolute; bottom: 40px; background: rgba(0,0,0,0.6); padding: 25px; border-radius: 20px; display: flex; gap: 40px; align-items:center; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .control-group { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        input[type=range] { accent-color: var(--accent); width: 150px; cursor:pointer; }
+        .label { font-size: 0.85rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+        .val { font-size: 1.4rem; font-weight: bold; color: var(--accent); text-shadow: 0 0 15px var(--accent); }
+        h2 { position: absolute; top: 30px; left: 40px; color: var(--accent); margin:0; text-transform: uppercase; letter-spacing: 3px; font-size: 1.8rem; text-shadow: 0 0 20px var(--glass); }
+        .bg-grid { position:absolute; top:0; left:0; width:100%; height:100%; background-image: radial-gradient(var(--glass) 2px, transparent 2px); background-size: 60px 60px; z-index:-1; opacity: 0.2; }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div id="canvas-container">
+        <h2>Placa de Chladni (Modos 2D)</h2>
+        <canvas id="simCanvas" width="500" height="500"></canvas>
+        <div class="controls">
+            <div class="control-group">
+                <span class="label">Modo N</span>
+                <input type="range" id="paramN" min="1" max="8" value="3" step="1">
+                <span class="val" id="valN">3</span>
+            </div>
+            <div class="control-group">
+                <span class="label">Modo M</span>
+                <input type="range" id="paramM" min="1" max="8" value="4" step="1">
+                <span class="val" id="valM">4</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themeColors = {
+            'dark': { acc: '#00f3ff', bg: '#0E0E10' },
+            'light': { acc: '#ff0055', bg: '#f0f0f0' },
+            'forest': { acc: '#39ff14', bg: '#1B2D1A' },
+            'neon': { acc: '#ff0055', bg: '#000000' },
+            'ocean': { acc: '#00b7ff', bg: '#001B3A' },
+            'sunset': { acc: '#ff6b00', bg: '#2D1005' },
+            'aurora': { acc: '#16ffbd', bg: '#002920' }
+        };
+        let cAcc = '#ff0055';
+        function updateTheme() {
+            try {
+                const pTheme = window.parent.document.documentElement.getAttribute('data-theme') || 'neon';
+                const cols = themeColors[pTheme] || themeColors['neon'];
+                cAcc = cols.acc;
+                document.documentElement.style.setProperty('--accent', cols.acc);
+                document.documentElement.style.setProperty('--bg', cols.bg);
+                document.documentElement.style.setProperty('--glass', cols.acc + '33');
+            } catch(e){}
+        }
+        window.addEventListener('storage', updateTheme);
+        window.addEventListener('message', function(e) {
+            if(e.data && e.data.type === 'themeChange') {
+                var cols = themeColors[e.data.theme] || themeColors['dark'];
+                cAcc = cols.acc;
+                document.documentElement.style.setProperty('--accent', cols.acc);
+                document.documentElement.style.setProperty('--bg', cols.bg);
+                document.documentElement.style.setProperty('--glass', cols.acc + '33');
+            }
+        });
+        setInterval(updateTheme, 1000);
+        updateTheme();
+
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        const nSlider = document.getElementById('paramN');
+        const mSlider = document.getElementById('paramM');
+        const valN = document.getElementById('valN');
+        const valM = document.getElementById('valM');
+
+        let N = 3;
+        let M = 4;
+        let particles = [];
+        const numParticles = 8000;
+        
+        nSlider.addEventListener('input', (e) => { N = parseInt(e.target.value); valN.innerText = N; initParticles(); });
+        mSlider.addEventListener('input', (e) => { M = parseInt(e.target.value); valM.innerText = M; initParticles(); });
+
+        function initParticles() {
+            particles = [];
+            for(let i=0; i<numParticles; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: 0, vy: 0
+                });
+            }
+        }
+        initParticles();
+
+        function chladniFunc(x, y, n, m) {
+            // normalizamos x e y a [-1, 1]
+            let nx = (x / canvas.width) * 2 - 1;
+            let ny = (y / canvas.height) * 2 - 1;
+            return Math.sin(Math.PI * n * nx) * Math.sin(Math.PI * m * ny) - Math.sin(Math.PI * m * nx) * Math.sin(Math.PI * n * ny);
+        }
+
+        function getGradient(x, y) {
+            const h = 1;
+            const dzdx = (Math.abs(chladniFunc(x+h, y, N, M)) - Math.abs(chladniFunc(x-h, y, N, M))) / (2*h);
+            const dzdy = (Math.abs(chladniFunc(x, y+h, N, M)) - Math.abs(chladniFunc(x, y-h, N, M))) / (2*h);
+            return {gx: dzdx, gy: dzdy};
+        }
+
+        function drawFrame() {
+            ctx.fillStyle = 'rgba(10, 10, 12, 0.4)'; // rastro
+            ctx.fillRect(0, 0, canvas.width, canvas.height); // Fondo negro de la placa
+
+            // Borde exterior
+            ctx.strokeStyle = cAcc;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(0,0,canvas.width,canvas.height);
+
+            ctx.fillStyle = cAcc;
+            // Actualizar 
+            for(let i=0; i<particles.length; i++) {
+                let p = particles[i];
+                
+                // calcular fuerzas: Las particulas buscan los minimos del valor abs de la funcion z
+                // se alejan de los maximos de amplitud (antinodos) y caen a los nodos
+                let g = getGradient(p.x, p.y);
+                
+                p.vx -= g.gx * 40;
+                p.vy -= g.gy * 40;
+                
+                // Perder energia + random jitter (vibracion de la placa empuja saltos al azar)
+                p.vx *= 0.5;
+                p.vy *= 0.5;
+                p.vx += (Math.random()-0.5) * 2;
+                p.vy += (Math.random()-0.5) * 2;
+                
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Contencion
+                if(p.x < 0) p.x = Math.random() * canvas.width;
+                if(p.x > canvas.width) p.x = Math.random() * canvas.width;
+                if(p.y < 0) p.y = Math.random() * canvas.height;
+                if(p.y > canvas.height) p.y = Math.random() * canvas.height;
+
+                ctx.fillRect(p.x, p.y, 1.5, 1.5);
+            }
+            
+            ctx.shadowBlur = 0;
+            requestAnimationFrame(drawFrame);
+        }
+        
+        ctx.fillStyle = '#0a0a0c';
+        ctx.fillRect(0,0, canvas.width, canvas.height);
+        drawFrame();
+    </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tanque de Ondas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #00f3ff; --bg: #0a0a0c; --glass: rgba(0,243,255,0.1); }
+        body { margin: 0; padding: 0; background-color: var(--bg); font-family: 'Outfit', sans-serif; color: #fff; overflow: hidden; transition: background 0.5s; }
+        #canvas-container { position: relative; width: 100vw; height: 100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+        canvas { background: transparent; border-radius: 12px; box-shadow: 0 0 50px var(--glass); cursor: crosshair; transition: box-shadow 0.5s;}
+        .controls { position: absolute; bottom: 40px; background: rgba(0,0,0,0.6); padding: 25px; border-radius: 20px; display: flex; gap: 40px; align-items:center; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .control-group { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        input[type=range] { accent-color: var(--accent); width: 180px; cursor:pointer; }
+        .label { font-size: 0.85rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+        .val { font-size: 1.4rem; font-weight: bold; color: var(--accent); text-shadow: 0 0 15px var(--accent); transition: color 0.5s, text-shadow 0.5s; }
+        h2 { position: absolute; top: 30px; left: 40px; color: var(--accent); margin:0; text-transform: uppercase; letter-spacing: 3px; font-size: 1.8rem; text-shadow: 0 0 20px var(--glass); }
+        p.info { position: absolute; top: 80px; left: 40px; color: rgba(255,255,255,0.7); max-width: 400px; font-weight: 300; line-height: 1.6; }
+        .bg-grid { position:absolute; top:0; left:0; width:100%; height:100%; background-image: linear-gradient(var(--glass) 1px, transparent 1px), linear-gradient(90deg, var(--glass) 1px, transparent 1px); background-size: 40px 40px; z-index:-1; opacity: 0.3; }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div id="canvas-container">
+        <h2>Tanque de Ondas 2D</h2>
+        <p class="info">Observa la interferencia constructiva y destructiva provocada por dos fuentes puntuales vibrando en fase.</p>
+        <canvas id="simCanvas" width="800" height="500"></canvas>
+        <div class="controls">
+            <div class="control-group">
+                <span class="label">Separación de Fuentes</span>
+                <input type="range" id="dSep" min="20" max="300" value="120" step="5">
+                <span class="val" id="dVal">120 px</span>
+            </div>
+            <div class="control-group">
+                <span class="label">Longitud de Onda (λ)</span>
+                <input type="range" id="lambda" min="10" max="100" value="40" step="2">
+                <span class="val" id="lVal">40 px</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- THEME SYNC ---
+        const themeColors = {
+            'dark': { acc: '#00f3ff', bg: '#0E0E10' },
+            'light': { acc: '#0055ff', bg: '#f0f0f0' },
+            'forest': { acc: '#39ff14', bg: '#1B2D1A' },
+            'neon': { acc: '#ff0055', bg: '#000000' },
+            'ocean': { acc: '#00b7ff', bg: '#001B3A' },
+            'sunset': { acc: '#ff6b00', bg: '#2D1005' },
+            'aurora': { acc: '#16ffbd', bg: '#002920' }
+        };
+
+        let currentRGB = {r:0, g:243, b:255}; // default dark
+
+        function hexToRgb(hex) {
+            var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) } : null;
+        }
+
+        function updateTheme() {
+            try {
+                const pTheme = window.parent.document.documentElement.getAttribute('data-theme') || 'dark';
+                const cols = themeColors[pTheme] || themeColors['dark'];
+                document.documentElement.style.setProperty('--accent', cols.acc);
+                document.documentElement.style.setProperty('--bg', cols.bg);
+                document.documentElement.style.setProperty('--glass', cols.acc + '22');
+                currentRGB = hexToRgb(cols.acc);
+            } catch(e){}
+        }
+        window.addEventListener('storage', updateTheme);
+        window.addEventListener('message', function(e) {
+            if(e.data && e.data.type === 'themeChange') {
+                var cols = themeColors[e.data.theme] || themeColors['dark'];
+                document.documentElement.style.setProperty('--accent', cols.acc);
+                document.documentElement.style.setProperty('--bg', cols.bg);
+                document.documentElement.style.setProperty('--glass', cols.acc + '22');
+                currentRGB = hexToRgb(cols.acc);
+            }
+        });
+        setInterval(updateTheme, 1000); // Polling fallback
+        updateTheme();
+        // ------------------
+
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        const sepSlider = document.getElementById('dSep');
+        const lambdaSlider = document.getElementById('lambda');
+        const dVal = document.getElementById('dVal');
+        const lVal = document.getElementById('lVal');
+
+        let width = canvas.width;
+        let height = canvas.height;
+        // high perf buffer
+        let imageData = ctx.createImageData(width, height);
+        let time = 0;
+
+        let sep = parseInt(sepSlider.value);
+        let lambda = parseInt(lambdaSlider.value);
+        
+        sepSlider.addEventListener('input', (e) => { sep = parseInt(e.target.value); dVal.innerText = sep + ' px'; });
+        lambdaSlider.addEventListener('input', (e) => { lambda = parseInt(e.target.value); lVal.innerText = lambda + ' px'; });
+
+        function updatePixels() {
+            let k = (2 * Math.PI) / lambda;
+            let omega = 0.6; // velocidad angular
+
+            let s1x = width / 2;
+            let s1y = height / 2 - sep/2;
+            
+            let s2x = width / 2;
+            let s2y = height / 2 + sep/2;
+
+            const t_omega = time * omega;
+
+            // Optimización: Arrays tipados
+            const data = imageData.data;
+            let idx = 0;
+
+            for (let y = 0; y < height; y++) {
+                const dy1_base = y - s1y;
+                const dy2_base = y - s2y;
+                const dy1_sq = dy1_base*dy1_base;
+                const dy2_sq = dy2_base*dy2_base;
+                
+                for (let x = 0; x < width; x++) {
+                    const dx1 = x - s1x;
+                    const dx2 = x - s2x;
+                    
+                    const d1 = Math.sqrt(dx1*dx1 + dy1_sq);
+                    const d2 = Math.sqrt(dx2*dx2 + dy2_sq);
+
+                    // Atenuación de amplitud por distancia geométrica (Ondas circulares reales = 1/sqrt(r))
+                    const a1 = 1 / (Math.sqrt(d1) * 0.1 + 1);
+                    const a2 = 1 / (Math.sqrt(d2) * 0.1 + 1);
+
+                    const z1 = a1 * Math.sin(k * d1 - t_omega);
+                    const z2 = a2 * Math.sin(k * d2 - t_omega);
+                    
+                    const z = (z1 + z2);
+
+                    // Mapeo dinámico a colores del tema
+                    let intensity = (z + 1) / 2; // [0, 1]
+                    if (intensity < 0) intensity = 0;
+                    if (intensity > 1) intensity = 1;
+                    
+                    // Contraste vibrante
+                    intensity = Math.pow(intensity, 1.5);
+
+                    data[idx++] = currentRGB.r * intensity;
+                    data[idx++] = currentRGB.g * intensity;
+                    data[idx++] = currentRGB.b * intensity;
+                    data[idx++] = 255;
+                }
+            }
+            ctx.putImageData(imageData, 0, 0);
+
+            // Resplandor de las fuentes
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#fff';
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(s1x, s1y, 6, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(s2x, s2y, 6, 0, Math.PI*2); ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        function loop() {
+            updatePixels();
+            time += 0.5;
+            requestAnimationFrame(loop);
+        }
+        loop();
+    </script>
+</body>
+</html>

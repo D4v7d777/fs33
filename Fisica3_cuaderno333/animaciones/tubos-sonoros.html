@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tubos Sonoros</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #00f3ff; --bg: #0a0a0c; --glass: rgba(0,243,255,0.1); }
+        body { margin: 0; padding: 0; background-color: var(--bg); font-family: 'Outfit', sans-serif; color: #fff; overflow: hidden; transition: background 0.5s; }
+        #canvas-container { position: relative; width: 100vw; height: 100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+        canvas { background: transparent; border-radius: 12px; }
+        .controls { position: absolute; bottom: 40px; background: rgba(0,0,0,0.6); padding: 25px; border-radius: 20px; display: flex; gap: 40px; align-items:center; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .control-group { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        select { padding: 12px 20px; background: rgba(255,255,255,0.05); color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; font-family: inherit; font-size: 1rem; cursor: pointer; text-transform: uppercase; font-weight: 500; transition: all 0.3s;}
+        select:hover { background: var(--glass); }
+        select option { background: #111; color: #fff;}
+        button { padding: 8px 15px; background: var(--accent); color: #000; border: none; border-radius: 8px; font-weight: bold; font-size: 1.2rem; cursor: pointer; transition: transform 0.2s; }
+        button:hover { transform: scale(1.1); }
+        .val { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-shadow: 0 0 15px var(--accent); width: 40px; text-align: center; display: inline-block; }
+        .label { font-size: 0.85rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+        h2 { position: absolute; top: 30px; left: 40px; color: var(--accent); margin:0; text-transform: uppercase; letter-spacing: 3px; font-size: 1.8rem; text-shadow: 0 0 20px var(--glass); }
+        .bg-grid { position:absolute; top:0; left:0; width:100%; height:100%; background-image: radial-gradient(var(--accent) 1px, transparent 1px); background-size: 50px 50px; opacity: 0.05; z-index:-1;}
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div id="canvas-container">
+        <h2>Acústica de Tubos Sonoros</h2>
+        <canvas id="simCanvas" width="900" height="400"></canvas>
+        <div class="controls">
+            <div class="control-group">
+                <span class="label">Configuración del tubo</span>
+                <select id="tubeType">
+                    <option value="abierto">Abierto en ambos extremos</option>
+                    <option value="cerrado">Cerrado en un extremo</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <span class="label">Modo/Armónico</span>
+                <div style="display:flex;gap:15px;align-items:center;">
+                    <button onclick="changeN(-1)">-</button>
+                    <span class="val" id="nVal">1</span>
+                    <button onclick="changeN(1)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themeColors = {
+             'dark': { acc: '#00f3ff', bg: '#0E0E10' },
+            'light': { acc: '#0055ff', bg: '#f0f0f0' },
+            'forest': { acc: '#39ff14', bg: '#1B2D1A' },
+            'neon': { acc: '#ff0055', bg: '#000000' },
+            'ocean': { acc: '#00b7ff', bg: '#001B3A' },
+            'sunset': { acc: '#ff6b00', bg: '#2D1005' },
+            'aurora': { acc: '#16ffbd', bg: '#002920' }
+        };
+        let cAcc = '#00f3ff';
+        function updateTheme() {
+            try {
+                const pTheme = window.parent.document.documentElement.getAttribute('data-theme') || 'dark';
+                const cols = themeColors[pTheme] || themeColors['dark'];
+                cAcc = cols.acc;
+                document.documentElement.style.setProperty('--accent', cols.acc);
+                document.documentElement.style.setProperty('--bg', cols.bg);
+                document.documentElement.style.setProperty('--glass', cols.acc + '33');
+            } catch(e){}
+        }
+        window.addEventListener('storage', updateTheme);
+        window.addEventListener('message', function(e) {
+            if(e.data && e.data.type === 'themeChange') {
+                var cols = themeColors[e.data.theme] || themeColors['dark'];
+                cAcc = cols.acc;
+                document.documentElement.style.setProperty('--accent', cols.acc);
+                document.documentElement.style.setProperty('--bg', cols.bg);
+                document.documentElement.style.setProperty('--glass', cols.acc + '33');
+            }
+        });
+        setInterval(updateTheme, 1000);
+        updateTheme();
+
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        const tubeSel = document.getElementById('tubeType');
+        const nVal = document.getElementById('nVal');
+
+        let tube = 'abierto';
+        let n = 1;
+        let time = 0;
+
+        tubeSel.addEventListener('change', (e) => { tube = e.target.value; n = 1; nVal.innerText = n; });
+        
+        window.changeN = function(delta) {
+            n += delta;
+            if(tube === 'abierto') {
+                if(n < 1) n = 1; if(n > 5) n = 5;
+            } else {
+                if(n < 1) n = 1; if(n > 9) n = 9; 
+            }
+            nVal.innerText = tube === 'cerrado' ? (2*n - 1) : n;
+        };
+
+        // Pre-generar "partículas" de aire (solo x pos base)
+        const particles = [];
+        for(let i=0; i<400; i++) {
+            particles.push({
+                xbase: Math.random() * 600,
+                y: Math.random() * 80 - 40
+            });
+        }
+
+        function drawTubos() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            const L = 600;
+            const xOffset = 150;
+            let yOffset = 200;
+
+            // Dibujar interior del tubo con glass effect
+            ctx.fillStyle = 'rgba(255,255,255,0.03)';
+            ctx.fillRect(xOffset, yOffset - 60, L, 120);
+
+            // Muros del tubo
+            ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            ctx.moveTo(xOffset, yOffset - 60); ctx.lineTo(xOffset + L, yOffset - 60);
+            ctx.moveTo(xOffset, yOffset + 60); ctx.lineTo(xOffset + L, yOffset + 60);
+            ctx.stroke();
+
+            // Pared del extremo cerrado
+            if (tube === 'cerrado') {
+                ctx.beginPath();
+                ctx.moveTo(xOffset + L, yOffset - 64); ctx.lineTo(xOffset + L, yOffset + 64);
+                ctx.lineWidth = 12;
+                ctx.stroke();
+            }
+
+            // Ondas de presión vs desplazamiento
+            // Desplazamiento s(x,t)
+            ctx.strokeStyle = cAcc;
+            ctx.lineWidth = 4;
+            ctx.shadowBlur = 10; ctx.shadowColor = cAcc;
+            ctx.beginPath();
+            
+            for (let x = 0; x <= L; x += 5) {
+                let amp;
+                if (tube === 'abierto') {
+                    // Abierto en ambos: antinodos en x=0 y x=L -> cos
+                    amp = Math.cos((n * Math.PI * x) / L);
+                } else {
+                    // Cerrado en L: antinodo en x=0 -> cos(kx), nodo en x=L -> cos(kL) = 0
+                    let k = ((2*n - 1) * Math.PI) / (2 * L);
+                    amp = Math.cos(k * x);
+                }
+
+                let yDisplacement = 50 * amp * Math.sin(time);
+                
+                if (x === 0) ctx.moveTo(xOffset + x, yOffset - yDisplacement);
+                else ctx.lineTo(xOffset + x, yOffset - yDisplacement);
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            
+            // Visualizar el aire real vibrando
+            ctx.fillStyle = cAcc;
+            particles.forEach(p => {
+                let amp;
+                if (tube === 'abierto') {
+                    amp = Math.cos((n * Math.PI * p.xbase) / L);
+                } else {
+                    let k = ((2*n - 1) * Math.PI) / (2 * L);
+                    amp = Math.cos(k * p.xbase);
+                }
+                // el desplazamiento es en X (ondan longitudinal)
+                let dx = 20 * amp * Math.sin(time);
+                ctx.beginPath();
+                ctx.arc(xOffset + p.xbase + dx, yOffset + p.y, 1.5, 0, Math.PI*2);
+                ctx.fill();
+            });
+
+            // Envolventes visuales
+            ctx.strokeStyle = cAcc;
+            ctx.globalAlpha = 0.2;
+            ctx.beginPath();
+            for (let x = 0; x <= L; x += 5) {
+                let amp = tube === 'abierto' ? Math.abs(Math.cos(n * Math.PI * x / L)) : Math.abs(Math.cos(((2*n - 1) * Math.PI * x) / (2 * L)));
+                let y = 50 * amp;
+                if(x===0) ctx.moveTo(xOffset + x, yOffset - y); else ctx.lineTo(xOffset + x, yOffset - y);
+            }
+            ctx.stroke();
+            ctx.globalAlpha = 1.0;
+
+            time += 0.15;
+            requestAnimationFrame(drawTubos);
+        }
+        drawTubos();
+    </script>
+</body>
+</html>
